@@ -90,6 +90,22 @@
     bubbles = people.concat(opens);
     points = points.concat(targets);
   }
+  // A profile can ask to sit in the row directly above two named people, centered between them
+  // (hex_above: "slug1,slug2" in its front matter). Whoever held that place takes the one it leaves.
+  // Unlike hex_swap, this keeps working when people are added and the others shift.
+  people.forEach(function (b, i) {
+    var pair = (b.getAttribute("data-above") || "").split(",");
+    if (pair.length !== 2) return;
+    var p1 = points[indexOfSlug(pair[0])];
+    var p2 = points[indexOfSlug(pair[1])];
+    if (!p1 || !p2) return;
+    var want = pointAt((p1.x + p2.x) / 2, Math.min(p1.y, p2.y) - 0.866);
+    if (!want || points[i] === want) return;
+    var holder = points.indexOf(want);
+    if (holder >= people.length) return; // an open position holds it
+    if (holder >= 0) points[holder] = points[i];
+    points[i] = want;
+  });
   var maxX = 0,
     maxY = 0;
   points.forEach(function (p) {
@@ -165,13 +181,15 @@
             .join("") +
           "</div>"
         : "") +
-      '<p style="margin: 0.5rem 0 0"><a href="' +
-      encodeURI(b.getAttribute("data-url")) +
-      '"' +
-      (/^https?:/.test(b.getAttribute("data-url")) ? ' target="_blank" rel="noopener"' : "") +
-      ">" +
-      esc(b.getAttribute("data-link-text") || "Full profile") +
-      " &rarr;</a></p>";
+      (b.getAttribute("data-url")
+        ? '<p style="margin: 0.5rem 0 0"><a href="' +
+          encodeURI(b.getAttribute("data-url")) +
+          '"' +
+          (/^https?:/.test(b.getAttribute("data-url")) ? ' target="_blank" rel="noopener"' : "") +
+          ">" +
+          esc(b.getAttribute("data-link-text") || "Full profile") +
+          " &rarr;</a></p>"
+        : "");
   }
 
   // Hovering (or keyboard focus) shows a person's details; clicking opens their profile.
@@ -191,6 +209,7 @@
     b.addEventListener("click", function () {
       if (b.classList.contains("is-selected") && !firstTap) {
         var url = b.getAttribute("data-url");
+        if (!url) return; // no profile page or link (some undergraduate researchers)
         // Undergraduate researchers have no profile page here; their link (for example LinkedIn) opens in a new tab.
         if (/^https?:/.test(url)) window.open(url, "_blank", "noopener");
         else window.location.href = url;

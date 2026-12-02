@@ -38,6 +38,7 @@ horizontal: false
           data-url="{{ person.url | relative_url }}"
           data-slug="{{ person.url | split: '/' | last }}"
           {% if person.hex_swap %}data-swap="{{ person.hex_swap }}"{% endif %}
+          {% if person.hex_above %}data-above="{{ person.hex_above }}"{% endif %}
           data-focus="{{ person.img_focus | default: '50,35,1.8' }}"
           {% if person.phd_alum %}data-phd="true"{% endif %}
           aria-label="{{ person.title | escape }}"
@@ -174,8 +175,8 @@ horizontal: false
   <div class="row row-cols-1 row-cols-md-3">
     {% for person in site.data.undergrads %}
     <div class="col">
-      <a href="{{ person.link }}" rel="noopener">
-        <div class="card h-100 hoverable people-undergrad-card">
+      {% if person.link %}<a href="{{ person.link }}" rel="noopener">{% endif %}
+        <div class="card h-100 {% if person.link %}hoverable{% endif %} people-undergrad-card">
           {% if person.img %}
             {% include figure.liquid loading="lazy" path=person.img sizes="300px" alt="" class="card-img-top" %}
           {% endif %}
@@ -189,7 +190,7 @@ horizontal: false
             {% endif %}
           </div>
         </div>
-      </a>
+      {% if person.link %}</a>{% endif %}
     </div>
     {% endfor %}
   </div>

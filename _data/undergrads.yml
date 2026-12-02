@@ -7,7 +7,7 @@
 #   joined              year joined
 #   description         one or two sentences for the detail card
 #   topics              short tags (interests, tools contributed to)
-#   link, link_text     where a click goes (for example LinkedIn)
+#   link, link_text     where a click goes (for example LinkedIn); optional
 - name: Richa Jayanti
   slug: rjayanti
   initials: RJ
@@ -20,3 +20,12 @@
   topics: ["pangenomes", "graph algorithms", "Kente", "Plaster"]
   link: https://www.linkedin.com/in/richajayanti
   link_text: LinkedIn
+- name: Viktor Mishkin
+  slug: vmishkin
+  initials: VM
+  img: assets/img/vmishkin.jpg
+  img_focus: "50,58,1.5"
+  status: current
+  description: "Viktor Mishkin is a Rice undergrad (2028 anticipated graduation) studying math and biology, with an interest in biosecurity. Working on making nucleic acid screening tools (SeqScreen) more resilient."
+  short: "Rice undergraduate (class of 2028) studying math and biology, with an interest in biosecurity."
+  topics: ["biosecurity", "nucleic acid screening", "SeqScreen"]

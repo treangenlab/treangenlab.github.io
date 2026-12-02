@@ -4,7 +4,7 @@ title: Yin Min Thant
 description: 1st Year Computer Science Ph.D. student, interested in wastewater metagenomics, string algorithms, and petabyte-scale computational methods.
 img: assets/img/yinmin4.jpg
 img_focus: "49,38,1.49"
-hex_swap: bkille
+hex_above: "dongwei,fquinanta"
 importance: 7
 joined: 2026.6
 category: Current members

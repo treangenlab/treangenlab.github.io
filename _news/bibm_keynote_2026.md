@@ -6,4 +6,4 @@ related_posts: false
 themes: [microbiome, algorithms]
 ---
 
-Todd Treangen gives the keynote at the IEEE Workshop on Computational Microbial Biofilm Engineering and Its Applications ([CBEAS 2026](https://cbeas.bicbioeng.net/)), held with IEEE BIBM 2026 in Dallas: "No References Required: Deciphering Microbiomes through Assembly Graphs", on reference-free methods that mine assembly graphs for structural variation and horizontal gene transfer in biofilms and the human gut
+Todd Treangen gave the keynote at the IEEE Workshop on Computational Microbial Biofilm Engineering and Its Applications ([CBEAS 2026](https://cbeas.bicbioeng.net/home)), held in hybrid format with IEEE BIBM 2026 in Dallas: "No References Required: Deciphering Microbiomes through Assembly Graphs", on reference-free methods that mine assembly graphs for structural variation and horizontal gene transfer in biofilms and the human gut

@@ -1,0 +1,82 @@
+# Figures that cycle on the home page, one research area at a time.
+# Each figure comes from an open-access (CC BY) paper from the lab and is shown with its citation.
+# area: biosecurity | pathogen | microbiome | algorithms (must match the four research boxes on the home page).
+# To add a figure: put the image in assets/img/home/ and add an entry below.
+- area: biosecurity
+  image: seqscreen.jpg
+  alt: SeqScreen workflow and its biocuration and machine learning framework
+  caption: "SeqScreen: workflow and the biocuration and machine learning framework."
+  cite: "Balaji, Kille et al. SeqScreen: accurate and sensitive functional screening of pathogenic sequences via ensemble learning. <i>Genome Biol</i> 23:133, 2022. Fig. 2."
+  doi: 10.1186/s13059-022-02695-x
+- area: biosecurity
+  image: seqwin.jpg
+  alt: Overview of the Seqwin workflow
+  caption: "Seqwin: from a pan-genome minimizer graph to signature sequences."
+  cite: "Wang et al. Seqwin: ultrafast identification of signature sequences in microbial genomes. <i>Bioinformatics</i> 42(1):btag261, 2026. Fig. 1."
+  doi: 10.1093/bioinformatics/btag261
+- area: biosecurity
+  image: plasmidhawk.jpg
+  alt: PlasmidHawk pipeline
+  caption: "PlasmidHawk: predicting the lab of origin of engineered plasmids."
+  cite: "Wang, Kille et al. PlasmidHawk improves lab of origin prediction of engineered plasmids using sequence alignment. <i>Nat Commun</i> 12:1167, 2021. Fig. 1."
+  doi: 10.1038/s41467-021-21180-w
+- area: pathogen
+  image: quaid.jpg
+  alt: QuaID workflow and detection of SARS-CoV-2 variants in Houston wastewater
+  caption: "QuaID: early detection of SARS-CoV-2 variants of concern in Houston wastewater."
+  cite: "Sapoval, Liu et al. Enabling accurate and early detection of recently emerged SARS-CoV-2 variants of concern in wastewater. <i>Nat Commun</i> 14:2834, 2023. Fig. 1."
+  doi: 10.1038/s41467-023-38184-3
+- area: pathogen
+  image: parsnp2.jpg
+  alt: Gingr view of a Parsnp alignment of 828 M. tuberculosis genomes
+  caption: "Parsnp 2.0: a core-genome alignment of 828 <i>M. tuberculosis</i> genomes."
+  cite: "Kille et al. Parsnp 2.0: scalable core-genome alignment for massive microbial datasets. <i>Bioinformatics</i> 40(5):btae311, 2024. Fig. 1."
+  doi: 10.1093/bioinformatics/btae311
+- area: pathogen
+  image: variabel.jpg
+  alt: Variabel overview, with variant calls across samples from nanopore reads
+  caption: "Variabel: rescuing low-frequency viral variants from nanopore reads."
+  cite: "Liu et al. Rescuing low frequency variants within intra-host viral populations directly from Oxford Nanopore sequencing data. <i>Nat Commun</i> 13:1321, 2022. Fig. 1."
+  doi: 10.1038/s41467-022-28852-1
+- area: microbiome
+  image: rhea.jpg
+  alt: Structural variant counts and an assembly subgraph across cheese ripening
+  caption: "Rhea: structural variants across a cheese-ripening time series."
+  cite: "Curry et al. Reference-free structural variant detection in microbiomes via long-read co-assembly graphs. <i>Bioinformatics</i> 40(Suppl 1):i58&ndash;i67, 2024. Fig. 4."
+  doi: 10.1093/bioinformatics/btae224
+- area: microbiome
+  image: squeegee.jpg
+  alt: Squeegee pipeline workflow
+  caption: "Squeegee: finding contaminants without negative controls."
+  cite: "Liu et al. De novo identification of microbial contaminants in low microbial biomass microbiomes with Squeegee. <i>Nat Commun</i> 13:6799, 2022. Fig. 1."
+  doi: 10.1038/s41467-022-34409-z
+- area: microbiome
+  image: bakdrive.jpg
+  alt: Bakdrive overview with simulated communities, interaction networks and selected driver species
+  caption: "Bakdrive: driver species across microbial communities."
+  cite: "Wang, Nute and Treangen. Bakdrive: identifying a minimum set of bacterial species driving interactions across multiple microbial communities. <i>Bioinformatics</i> 39(Suppl 1):i47&ndash;i56, 2023. Fig. 1."
+  doi: 10.1093/bioinformatics/btad236
+- area: algorithms
+  image: refseq.jpg
+  alt: Fraction of reads classified at species and genus level as RefSeq grew
+  caption: "Species-level calls fall as the RefSeq database grows."
+  cite: "Nasko et al. RefSeq database growth influences the accuracy of k-mer-based lowest common ancestor species identification. <i>Genome Biol</i> 19:165, 2018. Fig. 3."
+  doi: 10.1186/s13059-018-1554-6
+- area: algorithms
+  image: deeplearning.jpg
+  alt: Data available and deep learning architectures used across five areas of the biosciences
+  caption: "Where deep learning has data to work with across the biosciences."
+  cite: "Sapoval et al. Current progress and open challenges for applying deep learning across the biosciences. <i>Nat Commun</i> 13:1728, 2022. Fig. 2."
+  doi: 10.1038/s41467-022-29268-7
+- area: algorithms
+  image: density.jpg
+  alt: Densities of sampling schemes compared with lower bounds
+  caption: "Minimizer sampling schemes against a new lower bound on density."
+  cite: "Kille, Groot Koerkamp et al. A near-tight lower bound on the density of forward sampling schemes. <i>Bioinformatics</i> 41(1):btae736, 2025. Fig. 3."
+  doi: 10.1093/bioinformatics/btae736
+- area: algorithms
+  image: vulcan.jpg
+  alt: Overview of Vulcan
+  caption: "Vulcan: dual-mode long-read mapping."
+  cite: "Fu et al. Vulcan: improved long-read mapping and structural variant calling via dual-mode alignment. <i>GigaScience</i> 10(9):giab063, 2021. Fig. 1."
+  doi: 10.1093/gigascience/giab063

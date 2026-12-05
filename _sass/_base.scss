@@ -3165,3 +3165,342 @@ html.people-hex-first {
     scale: 1;
   }
 }
+
+// Home page (layout: landing). The four research colours match the papers plot.
+.home-landing {
+  --hl-biosecurity: #2a78d6;
+  --hl-pathogen: #eb6834;
+  --hl-microbiome: #1baf7a;
+  --hl-algorithms: #6250d6;
+  --hl-ink: var(--global-text-color);
+  --hl-soft: var(--global-text-color-light);
+  --hl-line: var(--global-divider-color);
+  --hl-idle: rgba(128, 128, 128, 0.12);
+  --hl-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  color: var(--hl-ink);
+
+  a {
+    text-decoration: none;
+  }
+  .hl-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding: 0.5rem 0 2.25rem;
+  }
+  .hl-eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--global-theme-color);
+  }
+  .hl-title {
+    margin: 0 0 1.25rem;
+    font-family: var(--hl-serif);
+    font-weight: 400;
+    font-size: clamp(2.9rem, 7.6vw, 4.9rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    color: var(--hl-ink);
+  }
+  .hl-w {
+    transition: color 0.35s ease;
+  }
+  .hl-for {
+    color: var(--hl-soft);
+    opacity: 0.75;
+  }
+  &[data-lit="0"] .hl-w0 {
+    color: var(--hl-biosecurity);
+  }
+  &[data-lit="1"] .hl-w1 {
+    color: var(--hl-pathogen);
+  }
+  &[data-lit="2"] .hl-w2 {
+    color: var(--hl-microbiome);
+  }
+  &[data-lit="3"] .hl-w3 {
+    color: var(--hl-algorithms);
+  }
+  .hl-lede {
+    margin: 0 0 1.4rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+  }
+  .hl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hl-btn {
+    display: inline-block;
+    padding: 0.7rem 1.35rem;
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1.5px solid var(--hl-ink);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .hl-btn-solid {
+    background: var(--hl-ink);
+    color: var(--global-bg-color);
+    &:hover {
+      background: var(--global-theme-color);
+      border-color: var(--global-theme-color);
+      color: #fff;
+    }
+  }
+  .hl-btn-line {
+    color: var(--hl-ink);
+    &:hover {
+      background: var(--hl-ink);
+      color: var(--global-bg-color);
+    }
+  }
+
+  // figure that follows the lit research area
+  .hl-figure {
+    margin: 0;
+    min-width: 0;
+  }
+  .hl-frame {
+    display: grid;
+    aspect-ratio: 6 / 5;
+    overflow: hidden;
+    border: 1px solid var(--hl-line);
+    border-radius: 18px;
+    background: #fff; // paper figures are drawn for a white page, in dark mode too
+  }
+  .hl-frame img.hl-slide {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    box-sizing: border-box;
+    padding: 12px;
+  }
+  .hl-captions {
+    display: grid;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--hl-ink);
+    > .hl-slide {
+      grid-area: 1 / 1;
+    }
+    .hl-cite {
+      color: var(--hl-soft);
+    }
+  }
+  .hl-slide {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s ease,
+      visibility 0s linear 0.5s;
+    &.is-on {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 0.5s ease,
+        visibility 0s;
+    }
+  }
+
+  // headings shared by the lower sections
+  .hl-h2 {
+    margin: 0;
+    font-family: var(--hl-serif);
+    font-weight: 400;
+    font-size: 2.45rem;
+    line-height: 1.05;
+    color: var(--hl-ink);
+  }
+  .hl-research {
+    padding: 0.75rem 0 1rem;
+  }
+  .hl-note {
+    margin: 0.35rem 0 1.2rem;
+    font-size: 0.9rem;
+    color: var(--hl-soft);
+  }
+  .hl-areas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .hl-area {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.15rem;
+    border-radius: 14px;
+    background: var(--hl-idle);
+    color: var(--hl-ink);
+    transition: background-color 0.35s ease;
+    &.hl-biosecurity {
+      --c: var(--hl-biosecurity);
+    }
+    &.hl-pathogen {
+      --c: var(--hl-pathogen);
+    }
+    &.hl-microbiome {
+      --c: var(--hl-microbiome);
+    }
+    &.hl-algorithms {
+      --c: var(--hl-algorithms);
+    }
+  }
+  .hl-area-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hl-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: rgba(128, 128, 128, 0.55);
+    transition:
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+  .hl-base {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--hl-soft);
+    transition: color 0.35s ease;
+  }
+  .hl-area-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .hl-area-text {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    opacity: 0.85;
+  }
+  &[data-lit="0"] .hl-n0,
+  &[data-lit="1"] .hl-n1,
+  &[data-lit="2"] .hl-n2,
+  &[data-lit="3"] .hl-n3,
+  .hl-area:hover,
+  .hl-area:focus-visible {
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    .hl-dot {
+      background: var(--c);
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent);
+    }
+    .hl-base {
+      color: var(--c);
+    }
+  }
+
+  // latest news and recruiting
+  .hl-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding: 2.25rem 0 1.5rem;
+  }
+  .hl-news {
+    margin: 1rem 0 0.9rem;
+    border-bottom: 1px solid var(--hl-line);
+  }
+  .hl-news-item {
+    display: flex;
+    gap: 1.1rem;
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--hl-line);
+    color: var(--hl-ink);
+    &:hover .hl-news-text {
+      color: var(--global-theme-color);
+    }
+  }
+  .hl-news-date {
+    flex: none;
+    width: 5.6rem;
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: var(--hl-soft);
+  }
+  .hl-news-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: color 0.2s ease;
+  }
+  .hl-more {
+    font-weight: 600;
+  }
+  .hl-recruit {
+    padding: 1.6rem;
+    border-radius: 18px;
+    background: #0a4fb3;
+    color: #fff;
+    p {
+      margin: 0.6rem 0 1.1rem;
+      color: #e3ecfb;
+    }
+  }
+  .hl-recruit-title {
+    margin: 0;
+    font-family: var(--hl-serif);
+    font-weight: 400;
+    font-size: 2.1rem;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .hl-btn-white {
+    background: #fff;
+    border-color: #fff;
+    color: #0a4fb3;
+    &:hover {
+      background: #e3ecfb;
+      border-color: #e3ecfb;
+      color: #0a4fb3;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .hl-hero,
+    .hl-lower {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+    .hl-areas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 419.98px) {
+    .hl-areas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-w,
+    .hl-slide,
+    .hl-area,
+    .hl-dot,
+    .hl-base {
+      transition: none;
+    }
+    .hl-area {
+      background: color-mix(in srgb, var(--c) 16%, transparent);
+      .hl-dot {
+        background: var(--c);
+      }
+      .hl-base {
+        color: var(--c);
+      }
+    }
+  }
+}

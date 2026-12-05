@@ -1,0 +1,98 @@
+---
+layout: default
+---
+{% comment %}
+  Home page. One clock (assets/js/home-landing.js) lights one research box at a time,
+  colours the matching headline word, and shows a figure from a paper in that area.
+{% endcomment %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<div class="home-landing" id="home-landing" data-lit="0">
+  <section class="hl-hero">
+    <div class="hl-intro">
+      <p class="hl-eyebrow">{{ page.eyebrow }}</p>
+      <h1 class="hl-title">
+        <span class="hl-w hl-w0">Computational</span> <span class="hl-w hl-w1">methods</span> <span class="hl-for">for</span>
+        <span class="hl-w hl-w2">microbial</span> <span class="hl-w hl-w3">multitudes.</span>
+      </h1>
+      <p class="hl-lede">{{ page.intro }}</p>
+      <div class="hl-actions">
+        <a class="hl-btn hl-btn-solid" href="{{ '/projects/' | relative_url }}">Explore the research</a>
+        <a class="hl-btn hl-btn-line" href="{{ page.positions_url | relative_url }}">Open positions</a>
+      </div>
+    </div>
+    <figure class="hl-figure">
+      <div class="hl-frame">
+        {% assign shown = false %}
+        {% for area in page.areas %}
+          {% assign figs = site.data.home_figures | where: 'area', area.key %}
+          {% for fig in figs %}
+            <img
+              class="hl-slide{% unless shown %} is-on{% endunless %}"
+              data-area="{{ forloop.parentloop.index0 }}"
+              src="{{ '/assets/img/home/' | append: fig.image | relative_url }}"
+              alt="{{ fig.alt }}"
+              {% if shown %}loading="lazy"{% endif %}
+            >
+            {% assign shown = true %}
+          {% endfor %}
+        {% endfor %}
+      </div>
+      <figcaption class="hl-captions">
+        {% assign shown = false %}
+        {% for area in page.areas %}
+          {% assign figs = site.data.home_figures | where: 'area', area.key %}
+          {% for fig in figs %}
+            <span class="hl-slide{% unless shown %} is-on{% endunless %}" data-area="{{ forloop.parentloop.index0 }}">
+              {{- fig.caption }}
+              <span class="hl-cite">
+                {{- fig.cite }}
+                <a href="https://doi.org/{{ fig.doi }}" tabindex="-1">doi:{{ fig.doi }}</a>. CC BY.</span
+              >
+            </span>
+            {% assign shown = true %}
+          {% endfor %}
+        {% endfor %}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="hl-research">
+    <h2 class="hl-h2">Treangen lab research:</h2>
+    <p class="hl-note">Lighting up one at a time, the way a sequencer images one base per cycle.</p>
+    <div class="hl-areas">
+      {% for area in page.areas %}
+        <a class="hl-area hl-n{{ forloop.index0 }} hl-{{ area.key }}" href="{{ '/projects/' | relative_url }}#{{ area.title | replace: ' ', '%20' }}">
+          <span class="hl-area-top" aria-hidden="true"><span class="hl-dot"></span><span class="hl-base">{{ area.base }}</span></span>
+          <span class="hl-area-title">{{ area.title }}</span>
+          <span class="hl-area-text">{{ area.text }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="hl-lower">
+    <div class="hl-latest">
+      <h2 class="hl-h2">Latest</h2>
+      <div class="hl-news">
+        {% assign news = site.news | reverse %}
+        {% for item in news limit: page.news_count %}
+          <a class="hl-news-item" href="{% if item.inline %}{{ '/news/' | relative_url }}{% else %}{{ item.url | relative_url }}{% endif %}">
+            <span class="hl-news-date">
+              {%- if item.year_only %}{{ item.date | date: '%Y' }}{% elsif item.approx_date %}{{ item.date | date: '%b %Y' }}{% else %}{{ item.date | date: '%b %-d, %Y' }}{% endif -%}
+            </span>
+            <span class="hl-news-text">
+              {%- if item.inline %}{{ item.content | strip_html | strip | truncatewords: 26 }}{% else %}{{ item.title }}{% endif -%}
+            </span>
+          </a>
+        {% endfor %}
+      </div>
+      <a class="hl-more" href="{{ '/news/' | relative_url }}">All news since 2018</a>
+    </div>
+    <div class="hl-recruit">
+      <h2 class="hl-recruit-title">We're recruiting</h2>
+      <p>{{ page.recruiting }}</p>
+      <a class="hl-btn hl-btn-white" href="{{ page.positions_url | relative_url }}">Read about the positions</a>
+    </div>
+  </section>
+</div>
+<script defer src="{{ '/assets/js/home-landing.js' | relative_url | bust_file_cache }}"></script>

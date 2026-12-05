@@ -1,7 +1,9 @@
 ---
 layout: about
-title: home
-permalink: /
+title: about
+permalink: /about/
+nav: true
+nav_order: 0
 subtitle: <a href='https://csweb.rice.edu'>Department of Computer Science, Rice University </a>. 
 
 profile:

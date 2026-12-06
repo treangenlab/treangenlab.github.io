@@ -29,3 +29,13 @@
   description: "Viktor Mishkin is a Rice undergrad (2028 anticipated graduation) studying math and biology, with an interest in biosecurity. Working on making nucleic acid screening tools (SeqScreen) more resilient."
   short: "Rice undergraduate (class of 2028) studying math and biology, with an interest in biosecurity."
   topics: ["biosecurity", "nucleic acid screening", "SeqScreen"]
+- name: Neel Mallipeddi
+  slug: nmallipeddi
+  initials: NM
+  img: assets/img/nmallipeddi.jpg
+  img_focus: "44,38,1.25"
+  status: current
+  joined: 2026
+  description: "Undergraduate researcher, class of 2027. Computer science BS and pre-med. Interested in modeling patient-specific microbiomes."
+  short: "Undergraduate researcher (BS Computer Science and pre-med, class of 2027), interested in modeling patient-specific microbiomes."
+  topics: ["microbiome analysis", "targeted patient treatment"]

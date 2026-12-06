@@ -459,14 +459,30 @@ footer.fixed-bottom {
   }
 }
 
+// Footer at the end of the page (footer_fixed: false): it does not float over the content.
+// Same white bar and blue text as the pinned footer had.
 footer.sticky-bottom {
+  position: static;
+  background-color: var(--global-footer-bg-color);
   border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 0.75rem;
 
   .container {
+    color: var(--global-footer-text-color);
     text-align: center;
+  }
+
+  a {
+    color: var(--global-footer-link-color);
+    font-weight: 600;
+    text-decoration: underline;
+
+    &:hover {
+      color: var(--global-theme-color);
+      text-decoration: none;
+    }
   }
 }
 
@@ -2997,6 +3013,14 @@ html.people-hex-first {
   .tool-web-card .tool-gitlab-title i {
     color: var(--global-theme-color);
   }
+  .tool-github-card {
+    &:hover {
+      border-color: var(--global-theme-color);
+    }
+    .tool-gitlab-title i {
+      color: var(--global-text-color);
+    }
+  }
   // the two switches above the tool list
   .tools-controls {
     display: flex;
@@ -3166,6 +3190,15 @@ html.people-hex-first {
   }
 }
 
+// Headline font of the home page (Instrument Serif, SIL Open Font License), served from this site.
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/instrument-serif-latin.woff2") format("woff2");
+}
+
 // Home page (layout: landing). The four research colours match the papers plot.
 .home-landing {
   --hl-biosecurity: #2a78d6;
@@ -3173,7 +3206,7 @@ html.people-hex-first {
   --hl-microbiome: #1baf7a;
   --hl-algorithms: #6250d6;
   --hl-ink: var(--global-text-color);
-  --hl-soft: var(--global-text-color-light);
+  --hl-soft: color-mix(in srgb, var(--global-text-color) 64%, transparent); // small grey text that still meets contrast
   --hl-line: var(--global-divider-color);
   --hl-idle: rgba(128, 128, 128, 0.12);
   --hl-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
@@ -3210,8 +3243,7 @@ html.people-hex-first {
     transition: color 0.35s ease;
   }
   .hl-for {
-    color: var(--hl-soft);
-    opacity: 0.75;
+    color: var(--global-text-color-light);
   }
   &[data-lit="0"] .hl-w0 {
     color: var(--hl-biosecurity);
@@ -3324,12 +3356,8 @@ html.people-hex-first {
   .hl-research {
     padding: 0.75rem 0 1rem;
   }
-  .hl-note {
-    margin: 0.35rem 0 1.2rem;
-    font-size: 0.9rem;
-    color: var(--hl-soft);
-  }
   .hl-areas {
+    margin-top: 1.2rem;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1rem;
@@ -3361,14 +3389,16 @@ html.people-hex-first {
     align-items: center;
     justify-content: space-between;
   }
-  .hl-dot {
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    background: rgba(128, 128, 128, 0.55);
+  .hl-icon img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    filter: grayscale(1);
+    opacity: 0.6;
     transition:
-      background-color 0.35s ease,
-      box-shadow 0.35s ease;
+      filter 0.35s ease,
+      opacity 0.35s ease;
   }
   .hl-base {
     font-family: ui-monospace, Menlo, Consolas, monospace;
@@ -3395,9 +3425,9 @@ html.people-hex-first {
   .hl-area:hover,
   .hl-area:focus-visible {
     background: color-mix(in srgb, var(--c) 16%, transparent);
-    .hl-dot {
-      background: var(--c);
-      box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 22%, transparent);
+    .hl-icon img {
+      filter: none;
+      opacity: 1;
     }
     .hl-base {
       color: var(--c);
@@ -3489,14 +3519,15 @@ html.people-hex-first {
     .hl-w,
     .hl-slide,
     .hl-area,
-    .hl-dot,
+    .hl-icon img,
     .hl-base {
       transition: none;
     }
     .hl-area {
       background: color-mix(in srgb, var(--c) 16%, transparent);
-      .hl-dot {
-        background: var(--c);
+      .hl-icon img {
+        filter: none;
+        opacity: 1;
       }
       .hl-base {
         color: var(--c);

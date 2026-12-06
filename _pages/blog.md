@@ -207,7 +207,11 @@ pagination:
 </div>
 
   <div class="col-sm-3">
-    <img class="card-img" src="{{post.thumbnail | relative_url}}" style="object-fit: cover; height: 90%" alt="image">
+    {% assign thumb_base = post.thumbnail | remove: '.jpeg' | remove: '.jpg' | remove: '.png' %}
+    <picture style="display: contents">
+      <source srcset="{{ thumb_base | relative_url }}-480.webp" type="image/webp">
+      <img class="card-img" src="{{post.thumbnail | relative_url}}" style="object-fit: cover; height: 90%" alt="" loading="lazy">
+    </picture>
   </div>
 </div>
 {% endif %}

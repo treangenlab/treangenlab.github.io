@@ -18,6 +18,16 @@
     if (byArea[area]) byArea[area].push(i);
   });
 
+  // Later figures are not in the page's first download: each is fetched one step before it is shown.
+  function fetchFigure(index) {
+    var img = images[index];
+    if (img && !img.getAttribute("src") && img.getAttribute("data-src")) img.setAttribute("src", img.getAttribute("data-src"));
+  }
+  function figureAt(s) {
+    var list = byArea[s % areas];
+    return list.length ? list[Math.floor(s / areas) % list.length] : -1;
+  }
+
   var step = 0;
   function show() {
     var area = step % areas;
@@ -26,12 +36,14 @@
     var list = byArea[area];
     if (!list.length) return;
     var on = list[round % list.length];
+    fetchFigure(on);
     images.forEach(function (el, i) {
       el.classList.toggle("is-on", i === on);
     });
     captions.forEach(function (el, i) {
       el.classList.toggle("is-on", i === on);
     });
+    fetchFigure(figureAt(step + 1));
   }
 
   var timer = null;
@@ -51,5 +63,8 @@
     if (document.hidden) stop();
     else start();
   });
+  // fetch the second figure once the page itself has finished loading
+  if (document.readyState === "complete") fetchFigure(figureAt(1));
+  else window.addEventListener("load", function () { fetchFigure(figureAt(1)); });
   start();
 })();

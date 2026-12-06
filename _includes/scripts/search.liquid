@@ -1,5 +1,5 @@
 {% if site.search_enabled %}
-  <script type="module" src="{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}"></script>
+  {% comment %} The search box code (about 40 small files) is fetched the first time search is used, not on every page load. {% endcomment %}
   <ninja-keys hideBreadcrumbs noAutoLoadMdIcons placeholder="Type to start searching"></ninja-keys>
   <script>
     let searchTheme = determineComputedTheme();
@@ -17,8 +17,51 @@
       if ($navbarNav.hasClass('show')) {
         $navbarNav.collapse('hide');
       }
-      ninjaKeys.open();
+      loadSearch(function () {
+        ninjaKeys.open();
+      });
     };
+
+    let searchLoading = false;
+    let searchWaiting = [];
+    function loadSearch(done) {
+      if (window.customElements && customElements.get('ninja-keys')) {
+        if (done) done();
+        return;
+      }
+      if (done) searchWaiting.push(done);
+      if (searchLoading) return;
+      searchLoading = true;
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = "{{ '/assets/js/search/ninja-keys.min.js' | relative_url | bust_file_cache }}";
+      document.head.appendChild(s);
+      customElements.whenDefined('ninja-keys').then(function () {
+        const run = searchWaiting;
+        searchWaiting = [];
+        // give the element one frame to finish setting itself up
+        requestAnimationFrame(function () {
+          run.forEach(function (fn) {
+            fn();
+          });
+        });
+      });
+    }
+    // ctrl+k or cmd+k before the search code has been fetched
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K') && !customElements.get('ninja-keys')) {
+        e.preventDefault();
+        openSearchModal();
+      }
+    });
+    // start fetching as soon as the pointer reaches the search button
+    (function () {
+      const toggle = document.getElementById('search-toggle');
+      if (toggle) {
+        toggle.addEventListener('pointerenter', function () { loadSearch(); }, { once: true });
+        toggle.addEventListener('focus', function () { loadSearch(); }, { once: true });
+      }
+    })();
   </script>
   <script>
     // get the ninja-keys element

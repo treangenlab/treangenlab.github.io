@@ -1,16 +1,23 @@
 {% if site.enable_masonry %}
-  <!-- Masonry & imagesLoaded -->
-  <script
-    defer
-    src="{{ site.third_party_libraries.masonry.url.js }}"
-    integrity="{{ site.third_party_libraries.masonry.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
-  <script
-    defer
-    src="{{ site.third_party_libraries.imagesloaded.url.js }}"
-    integrity="{{ site.third_party_libraries.imagesloaded.integrity.js }}"
-    crossorigin="anonymous"
-  ></script>
-  <script defer src="{{ '/assets/js/masonry.js' | relative_url }}" type="text/javascript"></script>
+  <!-- Masonry & imagesLoaded: loaded only on pages that have a masonry grid -->
+  <script>
+    (function () {
+      if (!document.querySelector('.grid')) return;
+      var list = [
+        ['{{ site.third_party_libraries.masonry.url.js }}', '{{ site.third_party_libraries.masonry.integrity.js }}'],
+        ['{{ site.third_party_libraries.imagesloaded.url.js }}', '{{ site.third_party_libraries.imagesloaded.integrity.js }}'],
+        ['{{ '/assets/js/masonry.js' | relative_url }}', ''],
+      ];
+      list.forEach(function (item) {
+        var s = document.createElement('script');
+        s.src = item[0];
+        if (item[1]) {
+          s.integrity = item[1];
+          s.crossOrigin = 'anonymous';
+        }
+        s.async = false; // keep the order
+        document.body.appendChild(s);
+      });
+    })();
+  </script>
 {% endif %}

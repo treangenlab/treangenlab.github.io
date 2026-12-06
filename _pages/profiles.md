@@ -47,7 +47,7 @@ horizontal: false
             <span class="people-bubble-inner">
               {% if person.img %}
                 <img
-                  src="{{ img_base | relative_url }}-800.webp"
+                  src="{{ img_base | relative_url }}-480.webp"
                   onerror="this.onerror=null; this.src='{{ person.img | relative_url }}';"
                   alt=""
                   loading="eager"

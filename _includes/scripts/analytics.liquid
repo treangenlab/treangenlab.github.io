@@ -1,6 +1,6 @@
 {% if site.enable_google_analytics %}
   <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+  <!-- The analytics script is fetched once the page has finished loading, so it does not slow the first paint. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() {
@@ -8,6 +8,20 @@
     }
     gtag('js', new Date());
     gtag('config', '{{ site.google_analytics }}');
+    (function () {
+      function loadAnalytics() {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}';
+        document.head.appendChild(s);
+      }
+      function whenIdle() {
+        if (window.requestIdleCallback) window.requestIdleCallback(loadAnalytics, { timeout: 2000 });
+        else setTimeout(loadAnalytics, 1);
+      }
+      if (document.readyState === 'complete') whenIdle();
+      else window.addEventListener('load', whenIdle);
+    })();
   </script>
 {% endif %}
 {% if site.enable_cronitor_analytics %}

@@ -4,7 +4,9 @@
       {% if project.img_anim %}
         <picture>
           <source srcset="{{ project.img | relative_url }}" media="(prefers-reduced-motion: reduce)">
-          <img class="card-img-top" src="{{ project.img_anim | relative_url }}" width="600" height="400" style="width: 100%; height: auto;" alt="project illustration" loading="eager">
+          {% comment %} animated WebP is about half the size of the GIF; the GIF stays as the fallback {% endcomment %}
+          <source srcset="{{ project.img_anim | replace: '.gif', '.webp' | relative_url }}" type="image/webp">
+          <img class="card-img-top" src="{{ project.img_anim | relative_url }}" width="600" height="400" style="width: 100%; height: auto;" alt="project illustration" loading="lazy">
         </picture>
       {% elsif project.img %}
         {%

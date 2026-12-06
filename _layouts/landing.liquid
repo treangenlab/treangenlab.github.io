@@ -5,7 +5,8 @@ layout: default
   Home page. One clock (assets/js/home-landing.js) lights one research box at a time,
   colours the matching headline word, and shows a figure from a paper in that area.
 {% endcomment %}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+{% comment %} The headline font is served from this site and fetched early, so the headline does not jump when it arrives. {% endcomment %}
+<link rel="preload" href="{{ '/assets/fonts/instrument-serif-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <div class="home-landing" id="home-landing" data-lit="0">
   <section class="hl-hero">
     <div class="hl-intro">
@@ -26,12 +27,24 @@ layout: default
         {% for area in page.areas %}
           {% assign figs = site.data.home_figures | where: 'area', area.key %}
           {% for fig in figs %}
+            {% comment %}
+              Only the first figure is fetched with the page. The script fetches each later figure one step before it is shown.
+              The resized .webp copies are made by the site build; the original .jpg is the fallback.
+            {% endcomment %}
+            {% assign fig_jpg = '/assets/img/home/' | append: fig.image | relative_url %}
+            {% assign fig_webp = '/assets/img/home/' | append: fig.image | remove: '.jpg' | append: '-800.webp' | relative_url %}
             <img
               class="hl-slide{% unless shown %} is-on{% endunless %}"
               data-area="{{ forloop.parentloop.index0 }}"
-              src="{{ '/assets/img/home/' | append: fig.image | relative_url }}"
+              {% if shown %}
+                data-src="{{ fig_webp }}"
+              {% else %}
+                src="{{ fig_webp }}"
+                fetchpriority="high"
+              {% endif %}
+              data-fallback="{{ fig_jpg }}"
+              onerror="this.onerror=null; this.src=this.getAttribute('data-fallback');"
               alt="{{ fig.alt }}"
-              {% if shown %}loading="lazy"{% endif %}
             >
             {% assign shown = true %}
           {% endfor %}
@@ -58,11 +71,17 @@ layout: default
 
   <section class="hl-research">
     <h2 class="hl-h2">Treangen lab research:</h2>
-    <p class="hl-note">Lighting up one at a time, the way a sequencer images one base per cycle.</p>
     <div class="hl-areas">
       {% for area in page.areas %}
         <a class="hl-area hl-n{{ forloop.index0 }} hl-{{ area.key }}" href="{{ '/projects/' | relative_url }}#{{ area.title | replace: ' ', '%20' }}">
-          <span class="hl-area-top" aria-hidden="true"><span class="hl-dot"></span><span class="hl-base">{{ area.base }}</span></span>
+          <span class="hl-area-top" aria-hidden="true">
+            {% comment %} the research area's icon, as on the about page: still (png) for reduced motion, animated otherwise {% endcomment %}
+            <picture class="hl-icon">
+              <source srcset="{{ '/assets/anim/papers/' | append: area.key | append: '.png' | relative_url }}" media="(prefers-reduced-motion: reduce)">
+              <img src="{{ '/assets/anim/papers/' | append: area.key | append: '.gif' | relative_url }}" width="48" height="48" alt="" loading="lazy">
+            </picture>
+            <span class="hl-base">{{ area.base }}</span>
+          </span>
           <span class="hl-area-title">{{ area.title }}</span>
           <span class="hl-area-text">{{ area.text }}</span>
         </a>

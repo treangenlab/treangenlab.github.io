@@ -1,25 +1,29 @@
 {% if site.enable_math %}
   {% unless page.pseudocode %}
-    <!-- MathJax -->
+    <!-- MathJax: loaded only on pages whose text contains math, so other pages skip a 200 KB script -->
     <script type="text/javascript">
       window.MathJax = {
         tex: {
           tags: 'ams',
         },
       };
+      (function () {
+        var main = document.querySelector('[role="main"]') || document.body;
+        var text = main ? main.textContent : '';
+        if (!/\$\$|\\\(|\\\[|\\begin\{/.test(text)) return;
+        var mj = document.createElement('script');
+        mj.id = 'MathJax-script';
+        mj.src = '{{ site.third_party_libraries.mathjax.url.js }}';
+        mj.integrity = '{{ site.third_party_libraries.mathjax.integrity.js }}';
+        mj.crossOrigin = 'anonymous';
+        mj.defer = true;
+        document.body.appendChild(mj);
+        var pf = document.createElement('script');
+        pf.src = '{{ site.third_party_libraries.polyfill.url.js }}';
+        pf.crossOrigin = 'anonymous';
+        pf.defer = true;
+        document.body.appendChild(pf);
+      })();
     </script>
-    <script
-      defer
-      type="text/javascript"
-      id="MathJax-script"
-      src="{{ site.third_party_libraries.mathjax.url.js }}"
-      integrity="{{ site.third_party_libraries.mathjax.integrity.js }}"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      defer
-      src="{{ site.third_party_libraries.polyfill.url.js }}"
-      crossorigin="anonymous"
-    ></script>
   {% endunless %}
 {% endif %}

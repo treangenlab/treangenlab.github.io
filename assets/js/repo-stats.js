@@ -88,6 +88,7 @@
       path.setAttribute("d", slice(60, 60, 58, angle, next));
       path.setAttribute("fill", g.color);
       path.setAttribute("tabindex", "0");
+      path.setAttribute("role", "img");
       path.setAttribute("aria-label", g.label + " " + fmt(pct));
       var show = function (ev) {
         var b = box.getBoundingClientRect();
@@ -130,8 +131,21 @@
       });
   }
 
+  // Star counts on the GitHub cards (the cards themselves are part of the page and need no outside service).
+  function fillStars(stars) {
+    if (!stars) return;
+    Array.prototype.forEach.call(document.querySelectorAll(".tool-github-stars[data-repo]"), function (el) {
+      var n = stars[el.getAttribute("data-repo")];
+      if (typeof n !== "number") return;
+      el.textContent = " · \u2605 " + n.toLocaleString();
+      el.title = n + " stars on GitHub";
+      el.hidden = false;
+    });
+  }
+
   function apply(data) {
     sortCards(data.stars);
+    fillStars(data.stars);
     var when = new Date(data.time).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
     draw(data.bytes, "From the GitHub API, updated " + when + ".");
   }

@@ -27,7 +27,8 @@
 {%- elsif tool.host == 'gitlab' -%}
 <a class="tool-gitlab-card" href="https://gitlab.com/{{ tool.repo }}"><span class="tool-gitlab-title"><i class="fa-brands fa-gitlab" aria-hidden="true"></i> {{ tool.repo }}</span><span class="tool-gitlab-desc">{{ tool.description }}</span><span class="tool-gitlab-host">GitLab</span></a>
 {%- else -%}
-{%- include repository/repo.liquid repository=tool.repo -%}
+{%- comment -%} Drawn by the site itself: the outside service that used to draw these GitHub cards as images is no longer available. {%- endcomment -%}
+<a class="tool-gitlab-card tool-github-card" href="https://github.com/{{ tool.repo }}"><span class="tool-gitlab-title"><i class="fa-brands fa-github" aria-hidden="true"></i> {{ tool.repo }}</span><span class="tool-gitlab-desc">{{ tool.description }}</span><span class="tool-gitlab-host">GitHub{% if tool.language %} · {{ tool.language }}{% endif %}<span class="tool-github-stars" data-repo="{{ tool.repo | downcase }}" hidden></span></span></a>
 {%- endif -%}
 </div>
 {%- if tool.note -%}<p class="tool-note">{{ tool.note }}</p>{%- endif -%}

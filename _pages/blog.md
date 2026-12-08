@@ -109,6 +109,7 @@ pagination:
 <div class="blog-map" id="blog-map" hidden>
   <div class="blog-map-stage">
     {% include world_map.svg %}
+    {% comment %} site.posts is newest first; --z stacks the photos so the most recent post is on top where photos overlap {% endcomment %}
     {% for post in site.posts %}
       {% if post.map_lat and post.map_lng %}
         {% assign pin_left = post.map_lng | plus: 180.0 | divided_by: 3.6 %}
@@ -116,7 +117,7 @@ pagination:
         {% assign pin_person = site.profiles | where: "slug", post.map_author | first %}
         {% assign pin_img = pin_person.img | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | append: '-480.webp' %}
         {% assign pin_focus = pin_person.img_focus | default: "50,35,1" | split: "," %}
-        <a class="blog-pin" href="{{ post.url | relative_url }}" style="left: {{ pin_left | round: 2 }}%; top: {{ pin_top | round: 2 }}%;" aria-label="{{ post.title | escape }}, {{ post.map_location | escape }}">
+        <a class="blog-pin" href="{{ post.url | relative_url }}" style="left: {{ pin_left | round: 2 }}%; top: {{ pin_top | round: 2 }}%; --z: {{ forloop.rindex }};" aria-label="{{ post.title | escape }}, {{ post.map_location | escape }}">
           {% if pin_person.img %}<img src="{{ pin_img | relative_url }}" alt="" style="object-position: {{ pin_focus[0] }}% {{ pin_focus[1] }}%;" loading="lazy">{% endif %}
           <span class="blog-pin-label">{{ post.title }}<small>{{ post.map_location }} · {{ post.date | date: '%B %Y' }}</small></span>
         </a>

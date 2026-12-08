@@ -2431,7 +2431,7 @@ html[data-theme="dark"] .paper-map {
     transition:
       transform 0.18s ease,
       opacity 0.15s ease;
-    z-index: 1;
+    z-index: var(--z, 1); // set per post: the most recent post has the highest value
     img {
       width: 100%;
       height: 100%;
@@ -2439,14 +2439,17 @@ html[data-theme="dark"] .paper-map {
       object-fit: cover;
       display: block;
     }
-    &:hover,
-    &:focus {
-      --grow: 1.25;
-      z-index: 3;
-      outline: none;
-    }
     &.in-spread {
-      z-index: 2;
+      z-index: calc(1000 + var(--z, 1));
+    }
+    // the photo under the pointer (or with keyboard focus) always comes to the front, in a fanned-out stack too
+    &:hover,
+    &:focus,
+    &.in-spread:hover,
+    &.in-spread:focus {
+      --grow: 1.25;
+      z-index: 3000;
+      outline: none;
     }
   }
   .blog-pin-label {
@@ -3190,15 +3193,6 @@ html.people-hex-first {
   }
 }
 
-// Headline font of the home page (Instrument Serif, SIL Open Font License), served from this site.
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/instrument-serif-latin.woff2") format("woff2");
-}
-
 // Home page (layout: landing). The four research colours match the papers plot.
 .home-landing {
   --hl-biosecurity: #2a78d6;
@@ -3209,7 +3203,6 @@ html.people-hex-first {
   --hl-soft: color-mix(in srgb, var(--global-text-color) 64%, transparent); // small grey text that still meets contrast
   --hl-line: var(--global-divider-color);
   --hl-idle: rgba(128, 128, 128, 0.12);
-  --hl-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   color: var(--hl-ink);
 
   a {
@@ -3225,18 +3218,18 @@ html.people-hex-first {
   .hl-eyebrow {
     margin: 0 0 1rem;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--global-theme-color);
   }
   .hl-title {
     margin: 0 0 1.25rem;
-    font-family: var(--hl-serif);
-    font-weight: 400;
-    font-size: clamp(2.9rem, 7.6vw, 4.9rem);
-    line-height: 0.98;
-    letter-spacing: -0.01em;
+    // same typeface and weight as the headings on the about page and the rest of the site
+    font-weight: 300;
+    font-size: clamp(2.3rem, 6.2vw, 3.7rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
     color: var(--hl-ink);
   }
   .hl-w {
@@ -3271,7 +3264,7 @@ html.people-hex-first {
     display: inline-block;
     padding: 0.7rem 1.35rem;
     border-radius: 999px;
-    font-weight: 600;
+    font-weight: 500;
     border: 1.5px solid var(--hl-ink);
     transition:
       background-color 0.2s ease,
@@ -3347,10 +3340,9 @@ html.people-hex-first {
   // headings shared by the lower sections
   .hl-h2 {
     margin: 0;
-    font-family: var(--hl-serif);
-    font-weight: 400;
-    font-size: 2.45rem;
-    line-height: 1.05;
+    font-weight: 300;
+    font-size: 2rem;
+    line-height: 1.2;
     color: var(--hl-ink);
   }
   .hl-research {
@@ -3403,14 +3395,14 @@ html.people-hex-first {
   .hl-base {
     font-family: ui-monospace, Menlo, Consolas, monospace;
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0.08em;
     color: var(--hl-soft);
     transition: color 0.35s ease;
   }
   .hl-area-title {
     font-size: 1.05rem;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.25;
   }
   .hl-area-text {
@@ -3469,7 +3461,7 @@ html.people-hex-first {
     transition: color 0.2s ease;
   }
   .hl-more {
-    font-weight: 600;
+    font-weight: 500;
   }
   .hl-recruit {
     padding: 1.6rem;
@@ -3483,10 +3475,9 @@ html.people-hex-first {
   }
   .hl-recruit-title {
     margin: 0;
-    font-family: var(--hl-serif);
-    font-weight: 400;
-    font-size: 2.1rem;
-    line-height: 1.05;
+    font-weight: 300;
+    font-size: 1.75rem;
+    line-height: 1.2;
     color: #fff;
   }
   .hl-btn-white {

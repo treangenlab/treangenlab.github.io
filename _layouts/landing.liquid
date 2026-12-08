@@ -5,8 +5,6 @@ layout: default
   Home page. One clock (assets/js/home-landing.js) lights one research box at a time,
   colours the matching headline word, and shows a figure from a paper in that area.
 {% endcomment %}
-{% comment %} The headline font is served from this site and fetched early, so the headline does not jump when it arrives. {% endcomment %}
-<link rel="preload" href="{{ '/assets/fonts/instrument-serif-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <div class="home-landing" id="home-landing" data-lit="0">
   <section class="hl-hero">
     <div class="hl-intro">

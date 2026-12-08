@@ -4,7 +4,7 @@
 #   img                 photo in assets/img/ (optional; initials are shown without one)
 #   img_focus           "x,y,zoom": where the face is in the photo (percent from left, percent from top) and how far to zoom
 #   status              "current" (placed next to the current members) or "alum" (placed after the lab alumni)
-#   joined              year joined
+#   joined              year joined (used by the year slider on the people page)
 #   description         one or two sentences for the detail card
 #   topics              short tags (interests, tools contributed to)
 #   link, link_text     where a click goes (for example LinkedIn); optional
@@ -26,6 +26,7 @@
   img: assets/img/vmishkin.jpg
   img_focus: "50,58,1.5"
   status: current
+  joined: 2026
   description: "Viktor Mishkin is a Rice undergrad (2028 anticipated graduation) studying math and biology, with an interest in biosecurity. Working on making nucleic acid screening tools (SeqScreen) more resilient."
   short: "Rice undergraduate (class of 2028) studying math and biology, with an interest in biosecurity."
   topics: ["biosecurity", "nucleic acid screening", "SeqScreen"]

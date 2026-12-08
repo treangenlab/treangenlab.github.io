@@ -1722,6 +1722,69 @@ html[data-theme="dark"] .repo-langs {
   }
 }
 
+// People page: year slider. People who had not yet joined by the chosen year fade to grey.
+.people-year {
+  max-width: 30rem;
+  margin: 0 auto 0.75rem;
+  text-align: center;
+  &[hidden] {
+    display: none;
+  }
+  label {
+    display: block;
+    margin: 0 0 0.15rem;
+    font-size: 0.95rem;
+    output {
+      font-weight: 500;
+      color: var(--global-theme-color);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  .people-year-track {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    input {
+      flex: 1;
+      min-width: 0;
+      accent-color: var(--global-theme-color);
+      cursor: pointer;
+    }
+  }
+  .people-year-note {
+    margin: 0.15rem 0 0;
+    min-height: 1.3em;
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+  }
+}
+.people-bubbles .people-bubble.is-not-yet,
+.people-bubbles .people-bubble.is-not-yet:hover,
+.people-bubbles .people-bubble.is-not-yet:focus-visible {
+  filter: grayscale(1) opacity(0.16);
+  transform: translate(-50%, -50%) scale(var(--base));
+  .people-bubble-name {
+    opacity: 0;
+  }
+}
+.people-bubbles .people-bubble {
+  transition:
+    transform 0.25s ease,
+    filter 0.45s ease,
+    opacity 0.45s ease;
+}
+#people-list .col {
+  transition:
+    filter 0.45s ease,
+    opacity 0.45s ease;
+  &.is-not-yet {
+    filter: grayscale(1);
+    opacity: 0.2;
+  }
+}
+
 // People page: where alumni are now
 .people-sectors-title {
   margin-top: 2.5rem;

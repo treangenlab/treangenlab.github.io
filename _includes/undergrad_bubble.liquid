@@ -10,6 +10,7 @@
   data-topics="{{ person.topics | join: '|' | escape }}"
   {% if person.link %}data-url="{{ person.link }}" data-link-text="{{ person.link_text | default: 'More' }}"{% endif %}
   data-slug="{{ person.slug }}"
+  {% if person.joined %}data-since="{{ person.joined | floor }}"{% endif %}
   data-focus="{{ person.img_focus | default: '50,35,1.8' }}"
   aria-label="{{ person.name | escape }}, undergraduate researcher"
 >

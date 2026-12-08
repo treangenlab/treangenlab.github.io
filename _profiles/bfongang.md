@@ -12,6 +12,7 @@ category: Lab alumni
 topics: ["protein function", "machine learning"]
 related_publications: false
 badges: [postdoc, ai_ml, faculty]
+since: 2018 # year joined the lab; used by the year slider on the people page
 ---
 
 Bernard joined the Treangen Lab as a bioinformatics scientist from UTMB Galveston and worked on protein-protein interaction prediction. Bernard is now an Associate Professor at UTSA.

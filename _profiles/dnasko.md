@@ -13,6 +13,7 @@ topics: ["pathogen detection", "metagenomics"]
 pub_key: dnasko
 related_publications: false
 badges: [postdoc, industry]
+since: 2018 # year joined the lab; used by the year slider on the people page
 ---
 
 Dan was a postdoctoral scientist in the Treangen Lab and a contributor to SeqScreen. Dan is now a Staff Bioinformatics Scientist at PacBio.

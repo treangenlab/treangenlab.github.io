@@ -244,6 +244,50 @@
     var img = b.querySelector("img");
     if (img) img.addEventListener("load", place); // also fires again if the .webp fails and the .jpg fallback loads
   });
+  // Year slider: everyone who had joined by the chosen year stays in colour; the rest fade to grey.
+  (function () {
+    var box = document.getElementById("people-year");
+    var range = document.getElementById("people-year-range");
+    var out = document.getElementById("people-year-out");
+    var note = document.getElementById("people-year-note");
+    if (!box || !range) return;
+    var since = {};
+    try {
+      since = JSON.parse(document.getElementById("people-since").textContent);
+    } catch (e) {}
+    var cards = Array.prototype.slice.call(list.querySelectorAll(".col"));
+    function applyYear() {
+      var year = parseInt(range.value, 10);
+      var joined = 0,
+        total = 0;
+      bubbles.forEach(function (b) {
+        var s = parseInt(b.getAttribute("data-since"), 10);
+        var notYet = !isNaN(s) && s > year;
+        b.classList.toggle("is-not-yet", notYet);
+        if (b.getAttribute("data-category") !== "open") {
+          total += 1;
+          if (!notYet) joined += 1;
+        }
+      });
+      // the same in the grid view, matched by name
+      cards.forEach(function (col) {
+        var title = col.querySelector(".card-title");
+        var s = title ? since[title.textContent.trim()] : 0;
+        col.classList.toggle("is-not-yet", !!s && s > year);
+      });
+      if (out) out.textContent = year;
+      range.setAttribute("aria-valuetext", String(year));
+      if (note) {
+        note.textContent =
+          year >= parseInt(range.max, 10)
+            ? "Everyone who has been part of the lab since 2018. Slide left to go back in time."
+            : joined + " of " + total + " people had joined the lab by the end of " + year + ".";
+      }
+    }
+    range.addEventListener("input", applyYear);
+    box.hidden = false;
+    applyYear();
+  })();
   show(true);
   // The page was drawn with space held for the hexagons (see .people-hex-first in the stylesheet); hand over to this script.
   stage.classList.add("is-placed");

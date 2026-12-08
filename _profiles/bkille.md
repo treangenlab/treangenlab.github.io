@@ -13,6 +13,7 @@ topics: ["genome alignment", "string algorithms", "high-performance computing"]
 pub_key: bkille
 related_publications: true
 badges: [bcm_hackathon, brrr, industry, rse, chess, dog]
+since: 2019 # year joined the lab; used by the year slider on the people page
 ---
 
 Bryce (now Bioinformatics Scientist at Illumina) received his PhD from Rice University in CS (Treangen lab) MS in Bioinformatics and BS in 

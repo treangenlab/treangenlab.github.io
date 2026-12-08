@@ -9,7 +9,7 @@ map_location: "Accra, Ghana" # where the post is pinned on the blog world map
 map_lat: 5.651
 map_lng: -0.187
 map_author: nkokroko # profile whose photo is shown on the map
-featured: true
+featured: false
 thumbnail: assets/img/Natalie_Ghana2025.jpeg
 
 authors:

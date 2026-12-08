@@ -1760,20 +1760,30 @@ html[data-theme="dark"] .repo-langs {
     color: var(--global-text-color-light);
   }
 }
-.people-bubbles .people-bubble.is-not-yet,
-.people-bubbles .people-bubble.is-not-yet:hover,
-.people-bubbles .people-bubble.is-not-yet:focus-visible {
-  filter: grayscale(1) opacity(0.16);
-  transform: translate(-50%, -50%) scale(var(--base));
-  .people-bubble-name {
-    opacity: 0;
-  }
-}
+// The fade uses the opacity property on the hexagon and a grey filter on the photo inside it.
+// The hexagon's own filter (its drop shadow) is left alone: switching that between different
+// filter lists left hexagons stuck grey in Safari after sliding back.
 .people-bubbles .people-bubble {
   transition:
     transform 0.25s ease,
-    filter 0.45s ease,
+    filter 0.25s ease,
     opacity 0.45s ease;
+  .people-bubble-photo {
+    filter: grayscale(0);
+    transition: filter 0.45s ease;
+  }
+}
+.people-bubbles .people-bubble.is-not-yet,
+.people-bubbles .people-bubble.is-not-yet:hover,
+.people-bubbles .people-bubble.is-not-yet:focus-visible {
+  opacity: 0.16;
+  transform: translate(-50%, -50%) scale(var(--base));
+  .people-bubble-photo {
+    filter: grayscale(1);
+  }
+  .people-bubble-name {
+    opacity: 0;
+  }
 }
 #people-list .col {
   transition:

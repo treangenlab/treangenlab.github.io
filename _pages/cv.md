@@ -48,7 +48,7 @@ Todd also leads the [AI for Biosecurity and Microbial Monitoring](https://kenken
 #### Selected honors
 
 - [Fellow, American Institute for Medical and Biological Engineering (AIMBE)](https://news.rice.edu/news/2026/rice-bioengineer-lead-national-organization-advocate-research-funding-capitol-hill) (2026)
-- [Outstanding Faculty Achievement award](https://news.rice.edu/news/2026/celebrating-excellence-announcing-center-teaching-excellence-award-winners), Rice University (2026)
+- [Provost's Award for Outstanding Faculty Achievement](https://news.rice.edu/news/2026/faculty-staff-students-honored-excellence-teaching-mentoring-service), Rice University (2026)
 - Outstanding Doctoral Thesis Advisor Award, George R. Brown School of Engineering and Computing (2025)
 - Teaching + Research Excellence Award, George R. Brown School of Engineering (2024)
 - [NSF CAREER Award](https://news.rice.edu/news/2023/rices-todd-treangen-wins-nsf-career-award) (2023)

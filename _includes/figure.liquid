@@ -1,4 +1,5 @@
-{% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' %}
+{% comment %} Upper-case extensions (.JPG from a phone or camera) are stripped too, or the resized .webp copies are not found. {% endcomment %}
+{% assign img_path = include.path | remove: '.jpg' | remove: '.jpeg' | remove: '.png' | remove: '.tiff' | remove: '.gif' | remove: '.JPG' | remove: '.JPEG' | remove: '.PNG' | remove: '.TIFF' | remove: '.GIF' %}
 
 <figure
   {% if include.slot %}

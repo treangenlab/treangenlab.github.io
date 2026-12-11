@@ -57,7 +57,8 @@ layout: default
               {{- fig.caption }}
               <span class="hl-cite">
                 {{- fig.cite }}
-                <a href="https://doi.org/{{ fig.doi }}" tabindex="-1">doi:{{ fig.doi }}</a>. CC BY.</span
+                <a href="https://doi.org/{{ fig.doi }}" tabindex="-1">doi:{{ fig.doi }}</a>.
+                {% if fig.source %}{{ fig.source }}{% elsif fig.license %}{{ fig.license }}.{% else %}CC BY.{% endif %}</span
               >
             </span>
             {% assign shown = true %}

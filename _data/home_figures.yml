@@ -1,82 +1,172 @@
 # Figures that cycle on the home page, one research area at a time.
-# Each figure comes from an open-access (CC BY) paper from the lab and is shown with its citation.
+# Within an area they appear in the order listed here; the first biosecurity figure is the one the page opens on.
 # area: biosecurity | pathogen | microbiome | algorithms (must match the four research boxes on the home page).
+# license: shown after the citation. Leave it out for CC BY (the default). Use '' with a `source` line for a figure
+#          that comes from the tool's own repository and not from the paper.
 # To add a figure: put the image in assets/img/home/ and add an entry below.
 - area: biosecurity
-  image: seqscreen.jpg
-  alt: SeqScreen workflow and its biocuration and machine learning framework
-  caption: "SeqScreen: workflow and the biocuration and machine learning framework."
-  cite: "Balaji, Kille et al. SeqScreen: accurate and sensitive functional screening of pathogenic sequences via ensemble learning. <i>Genome Biol</i> 23:133, 2022. Fig. 2."
-  doi: 10.1186/s13059-022-02695-x
-- area: biosecurity
   image: seqwin.jpg
-  alt: Overview of the Seqwin workflow
+  alt: "Overview of the Seqwin workflow"
   caption: "Seqwin: from a pan-genome minimizer graph to signature sequences."
   cite: "Wang et al. Seqwin: ultrafast identification of signature sequences in microbial genomes. <i>Bioinformatics</i> 42(1):btag261, 2026. Fig. 1."
   doi: 10.1093/bioinformatics/btag261
 - area: biosecurity
+  image: seqwin2.jpg
+  alt: "Conservation and divergence of signatures found by Seqwin and three other tools"
+  caption: "Seqwin: signatures that are conserved in targets and divergent from non-targets."
+  cite: "Wang et al. Seqwin: ultrafast identification of signature sequences in microbial genomes. <i>Bioinformatics</i> 42(1):btag261, 2026. Fig. 2."
+  doi: 10.1093/bioinformatics/btag261
+- area: biosecurity
+  image: seqscreen.jpg
+  alt: "SeqScreen workflow and its biocuration and machine learning framework"
+  caption: "SeqScreen: workflow and the biocuration and machine learning framework."
+  cite: "Balaji, Kille et al. SeqScreen: accurate and sensitive functional screening of pathogenic sequences via ensemble learning. <i>Genome Biol</i> 23:133, 2022. Fig. 2."
+  doi: 10.1186/s13059-022-02695-x
+- area: biosecurity
   image: plasmidhawk.jpg
-  alt: PlasmidHawk pipeline
+  alt: "PlasmidHawk pipeline"
   caption: "PlasmidHawk: predicting the lab of origin of engineered plasmids."
   cite: "Wang, Kille et al. PlasmidHawk improves lab of origin prediction of engineered plasmids using sequence alignment. <i>Nat Commun</i> 12:1167, 2021. Fig. 1."
   doi: 10.1038/s41467-021-21180-w
+- area: biosecurity
+  image: syntheticdna.jpg
+  alt: "Categories of sequences by association with pathogenicity and difficulty of computational identification"
+  caption: "Which sequences are hard to screen: pathogenicity against difficulty of detection."
+  cite: "Elworth et al. Synthetic DNA and biosecurity: nuances of predicting pathogenicity and the impetus for novel computational approaches for screening oligonucleotides. <i>PLoS Pathog</i> 16(8):e1008649, 2020. Fig. 1."
+  doi: 10.1371/journal.ppat.1008649
+- area: pathogen
+  image: crykey.jpg
+  alt: "Cryptic SARS-CoV-2 lineages found in Houston wastewater, by genome position"
+  caption: "Crykey: cryptic SARS-CoV-2 lineages in wastewater, across the genome."
+  cite: "Liu, Sapoval et al. Crykey: rapid identification of SARS-CoV-2 cryptic mutations in wastewater. <i>Nat Commun</i> 15:4545, 2024. Fig. 3."
+  doi: 10.1038/s41467-024-48334-w
+- area: pathogen
+  image: olivar.jpg
+  alt: "Olivar workflow and per-nucleotide risk along the SARS-CoV-2 genome"
+  caption: "Olivar: variant-aware primer design from a per-nucleotide risk score."
+  cite: "Wang et al. Olivar: towards automated variant aware primer design for multiplex tiled amplicon sequencing of pathogens. <i>Nat Commun</i> 15:6306, 2024. Fig. 1."
+  doi: 10.1038/s41467-024-49957-9
 - area: pathogen
   image: quaid.jpg
-  alt: QuaID workflow and detection of SARS-CoV-2 variants in Houston wastewater
+  alt: "QuaID workflow and detection of SARS-CoV-2 variants in Houston wastewater"
   caption: "QuaID: early detection of SARS-CoV-2 variants of concern in Houston wastewater."
   cite: "Sapoval, Liu et al. Enabling accurate and early detection of recently emerged SARS-CoV-2 variants of concern in wastewater. <i>Nat Commun</i> 14:2834, 2023. Fig. 1."
   doi: 10.1038/s41467-023-38184-3
 - area: pathogen
   image: parsnp2.jpg
-  alt: Gingr view of a Parsnp alignment of 828 M. tuberculosis genomes
+  alt: "Gingr view of a Parsnp alignment of 828 M. tuberculosis genomes"
   caption: "Parsnp 2.0: a core-genome alignment of 828 <i>M. tuberculosis</i> genomes."
   cite: "Kille et al. Parsnp 2.0: scalable core-genome alignment for massive microbial datasets. <i>Bioinformatics</i> 40(5):btae311, 2024. Fig. 1."
   doi: 10.1093/bioinformatics/btae311
 - area: pathogen
   image: variabel.jpg
-  alt: Variabel overview, with variant calls across samples from nanopore reads
+  alt: "Variabel overview, with variant calls across samples from nanopore reads"
   caption: "Variabel: rescuing low-frequency viral variants from nanopore reads."
   cite: "Liu et al. Rescuing low frequency variants within intra-host viral populations directly from Oxford Nanopore sequencing data. <i>Nat Commun</i> 13:1321, 2022. Fig. 1."
   doi: 10.1038/s41467-022-28852-1
+- area: pathogen
+  image: sarscov2.jpg
+  alt: "Circular plot of variant and structural variant density along the SARS-CoV-2 genome"
+  caption: "Variation along the SARS-CoV-2 genome and what it means for diagnostic primers."
+  cite: "Sapoval, Mahmoud, Jochum et al. SARS-CoV-2 genomic diversity and the implications for qRT-PCR diagnostics and transmission. <i>Genome Res</i> 31(4):635&ndash;644, 2021. Fig. 1."
+  doi: 10.1101/gr.268961.120
+  license: "CC BY-NC"
+- area: microbiome
+  image: kente.jpg
+  alt: "Kente workflow: pangenome graph database, contig to graph alignment, HGT pattern detection"
+  caption: "Kente: horizontal gene transfer detection with pangenome graphs."
+  cite: "Kokroko, Jayanti et al. Kente: a graph-based pangenomic approach for horizontal gene transfer detection in microbiomes. <i>bioRxiv</i>, 2026."
+  doi: 10.64898/2026.06.22.733643
+  license: ""
+  source: "Workflow figure from the Kente repository."
+- area: microbiome
+  image: strainify.jpg
+  alt: "Strainify workflow: core genome alignment, variant filtering, maximum likelihood strain abundances"
+  caption: "Strainify: strain-level profiling from low-coverage short reads."
+  cite: "Luo et al. Strainify: strain-level microbiome profiling for low-coverage short-read metagenomic datasets. <i>bioRxiv</i>, 2025."
+  doi: 10.1101/2025.10.10.681738
+  license: ""
+  source: "Workflow figure from the Strainify repository."
 - area: microbiome
   image: rhea.jpg
-  alt: Structural variant counts and an assembly subgraph across cheese ripening
+  alt: "Structural variant counts and an assembly subgraph across cheese ripening"
   caption: "Rhea: structural variants across a cheese-ripening time series."
   cite: "Curry et al. Reference-free structural variant detection in microbiomes via long-read co-assembly graphs. <i>Bioinformatics</i> 40(Suppl 1):i58&ndash;i67, 2024. Fig. 4."
   doi: 10.1093/bioinformatics/btae224
 - area: microbiome
+  image: kombover.jpg
+  alt: "Reads, unitigs and the hybrid unitig graph, compacted de Bruijn graph and gene cluster pangenome graph"
+  caption: "KombOver: from reads to a hybrid unitig graph of the gut microbiome."
+  cite: "Sapoval, Tanevski and Treangen. KombOver: efficient k-core and K-truss based characterization of perturbations within the human gut microbiome. <i>Pac Symp Biocomput</i> 29:506&ndash;520, 2024. Fig. 1."
+  doi: 10.1142/9789811286421_0039
+  license: "CC BY-NC"
+- area: microbiome
   image: squeegee.jpg
-  alt: Squeegee pipeline workflow
+  alt: "Squeegee pipeline workflow"
   caption: "Squeegee: finding contaminants without negative controls."
   cite: "Liu et al. De novo identification of microbial contaminants in low microbial biomass microbiomes with Squeegee. <i>Nat Commun</i> 13:6799, 2022. Fig. 1."
   doi: 10.1038/s41467-022-34409-z
 - area: microbiome
   image: bakdrive.jpg
-  alt: Bakdrive overview with simulated communities, interaction networks and selected driver species
+  alt: "Bakdrive overview with simulated communities, interaction networks and selected driver species"
   caption: "Bakdrive: driver species across microbial communities."
   cite: "Wang, Nute and Treangen. Bakdrive: identifying a minimum set of bacterial species driving interactions across multiple microbial communities. <i>Bioinformatics</i> 39(Suppl 1):i47&ndash;i56, 2023. Fig. 1."
   doi: 10.1093/bioinformatics/btad236
+- area: microbiome
+  image: komb.jpg
+  alt: "KOMB pipeline from paired-end reads to K-core decomposition"
+  caption: "KOMB: copy number variation in microbiomes from K-core decomposition."
+  cite: "Balaji, Sapoval et al. KOMB: K-core based de novo characterization of copy number variation in microbiomes. <i>Comput Struct Biotechnol J</i> 20:3208&ndash;3222, 2022. Fig. 2."
+  doi: 10.1016/j.csbj.2022.06.019
+  license: "CC BY-NC-ND"
+- area: microbiome
+  image: survey.jpg
+  alt: "Disciplines that contribute to the study of a microbial mat"
+  caption: "Microbial mats: the many fields needed to model their interactions."
+  cite: "Perillo et al. A survey of computational approaches for characterizing microbial interactions in microbial mats. <i>Genome Biol</i> 26:168, 2025. Fig. 1."
+  doi: 10.1186/s13059-025-03634-2
+  license: "CC BY-NC-ND"
 - area: algorithms
-  image: refseq.jpg
-  alt: Fraction of reads classified at species and genus level as RefSeq grew
-  caption: "Species-level calls fall as the RefSeq database grows."
-  cite: "Nasko et al. RefSeq database growth influences the accuracy of k-mer-based lowest common ancestor species identification. <i>Genome Biol</i> 19:165, 2018. Fig. 3."
-  doi: 10.1186/s13059-018-1554-6
-- area: algorithms
-  image: deeplearning.jpg
-  alt: Data available and deep learning architectures used across five areas of the biosciences
-  caption: "Where deep learning has data to work with across the biosciences."
-  cite: "Sapoval et al. Current progress and open challenges for applying deep learning across the biosciences. <i>Nat Commun</i> 13:1728, 2022. Fig. 2."
-  doi: 10.1038/s41467-022-29268-7
+  image: minframe.jpg
+  alt: "Min-frame transformation of two DNA sequences that differ by one base"
+  caption: "Min-frame transformation: a codon-aware encoding for viral genome alignment."
+  cite: "Doughty et al. Min-frame transformation enables more sensitive viral genome alignment. <i>bioRxiv</i>, 2026."
+  doi: 10.64898/2026.05.20.726535
+  license: ""
+  source: "Overview figure from the mft-tools repository."
 - area: algorithms
   image: density.jpg
-  alt: Densities of sampling schemes compared with lower bounds
+  alt: "Densities of sampling schemes compared with lower bounds"
   caption: "Minimizer sampling schemes against a new lower bound on density."
   cite: "Kille, Groot Koerkamp et al. A near-tight lower bound on the density of forward sampling schemes. <i>Bioinformatics</i> 41(1):btae736, 2025. Fig. 3."
   doi: 10.1093/bioinformatics/btae736
 - area: algorithms
+  image: minmers.jpg
+  alt: "Density of minmer and minimizer schemes against the optimal lower bound"
+  caption: "Minmers: sketch density close to the optimal bound."
+  cite: "Kille, Garrison, Treangen and Phillippy. Minmers are a generalization of minimizers that enable unbiased local Jaccard estimation. <i>Bioinformatics</i> 39(9):btad512, 2023. Fig. 2."
+  doi: 10.1093/bioinformatics/btad512
+- area: algorithms
+  image: methphaser.jpg
+  alt: "MethPhaser: methylation signal used to extend haplotype phasing of long reads"
+  caption: "MethPhaser: extending haplotype phasing with methylation."
+  cite: "Fu et al. MethPhaser: methylation-based long-read haplotype phasing of human genomes. <i>Nat Commun</i> 15:5327, 2024. Fig. 1."
+  doi: 10.1038/s41467-024-49588-0
+- area: algorithms
+  image: deeplearning.jpg
+  alt: "Data available and deep learning architectures used across five areas of the biosciences"
+  caption: "Where deep learning has data to work with across the biosciences."
+  cite: "Sapoval et al. Current progress and open challenges for applying deep learning across the biosciences. <i>Nat Commun</i> 13:1728, 2022. Fig. 2."
+  doi: 10.1038/s41467-022-29268-7
+- area: algorithms
   image: vulcan.jpg
-  alt: Overview of Vulcan
+  alt: "Overview of Vulcan"
   caption: "Vulcan: dual-mode long-read mapping."
   cite: "Fu et al. Vulcan: improved long-read mapping and structural variant calling via dual-mode alignment. <i>GigaScience</i> 10(9):giab063, 2021. Fig. 1."
   doi: 10.1093/gigascience/giab063
+- area: algorithms
+  image: refseq.jpg
+  alt: "Fraction of reads classified at species and genus level as RefSeq grew"
+  caption: "Species-level calls fall as the RefSeq database grows."
+  cite: "Nasko et al. RefSeq database growth influences the accuracy of k-mer-based lowest common ancestor species identification. <i>Genome Biol</i> 19:165, 2018. Fig. 3."
+  doi: 10.1186/s13059-018-1554-6

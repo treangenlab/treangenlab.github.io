@@ -208,6 +208,7 @@ GEM
       stringio
       time
       uri
+    ostruct (0.6.3)
     pathutil (0.16.2)
       forwardable-extended (~> 2.6)
     prism (2.1.0-aarch64-linux-gnu)
@@ -279,6 +280,7 @@ DEPENDENCIES
   jekyll-twitter-plugin
   jemoji
   mini_racer
+  ostruct
   unicode_utils
   webrick
 

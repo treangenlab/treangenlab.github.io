@@ -65,6 +65,11 @@
   year: 2025
   url: https://csweb.rice.edu/news/fun-summer-problem-helps-tame-deluge-genomic-data
   people: [treangen, bkille]
+- title: "Rice Life Unveiled: An African's Houston Diary"
+  source: Rice Graduate Studies
+  year: 2024
+  url: https://graduate.rice.edu/current-news/rice-life-unveiled-africans-houston-diary
+  people: [nkokroko]
 - title: "BCM and Rice publish new computational tool for diarrheal disease classification in top clinical journal"
   source: Rice Computer Science
   year: 2024
@@ -85,6 +90,11 @@
   year: 2024
   url: https://news.rice.edu/news/2024/rice-engineers-develop-innovative-microbiome-analysis-software-tools
   people: [treangen, kcurry]
+- title: "Six Rice CS PhD students win Ken Kennedy Institute Graduate Fellowship Program Awards"
+  source: Rice Computer Science
+  year: 2023
+  url: https://csweb.rice.edu/news/six-rice-cs-phd-students-win-ken-kennedy-institute-graduate-fellowship-program-awards
+  people: [nsapoval]
 - title: "Research casts a wider net in wastewater analysis"
   source: Houston Wastewater Epidemiology
   year: 2023
@@ -115,6 +125,11 @@
   year: 2023
   url: https://news.rice.edu/news/2023/nsf-backs-rice-processor-design-chip-security-research
   people: [treangen]
+- title: "Four Rice CS grad students named National GEM Consortium fellows"
+  source: Rice Computer Science
+  year: 2022
+  url: https://csweb.rice.edu/news/four-rice-cs-grad-students-named-national-gem-consortium-fellows
+  people: [fquinanta]
 - title: "Squeegee helps identify contaminants in microbiome samples"
   source: Rice Computer Science
   year: 2022

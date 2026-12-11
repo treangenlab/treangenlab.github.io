@@ -20,6 +20,16 @@
   year: 2026
   url: https://magazine.rice.edu/winter-2026/space-germs
   people: [treangen]
+- title: "Artificial intelligence, ethics and medicine converge at Ken Kennedy Institute's annual AI in Health Conference"
+  source: Rice News
+  year: 2025
+  url: https://news.rice.edu/news/2025/artificial-intelligence-ethics-and-medicine-converge-ken-kennedy-institutes-annual-ai
+  people: [treangen]
+- title: "Computing + X: Rapid Advances in Computing Transform Science, Health, and Energy"
+  source: Rice Engineering Magazine
+  year: 2025
+  url: https://engineering.rice.edu/2025-magazine-computing-plus-x
+  people: [treangen]
 - title: "How AI can help detect disease and accelerate medical breakthroughs"
   source: Rice News
   year: 2025
@@ -55,6 +65,11 @@
   year: 2025
   url: https://csweb.rice.edu/news/fun-summer-problem-helps-tame-deluge-genomic-data
   people: [treangen, bkille]
+- title: "BCM and Rice publish new computational tool for diarrheal disease classification in top clinical journal"
+  source: Rice Computer Science
+  year: 2024
+  url: https://csweb.rice.edu/news/bcm-and-rice-publish-new-computational-tool-diarrheal-disease-classification-top-clinical
+  people: [treangen]
 - title: "The Ken Kennedy Institute's April Member of the Month: Todd Treangen"
   source: Ken Kennedy Institute
   year: 2024
@@ -130,6 +145,16 @@
   year: 2022
   url: https://news.rice.edu/news/2022/covid-19-variants-cant-hide-variabel
   people: [treangen, yliu, bkille]
+- title: "Data scientists go to the mat to learn about microbial networks"
+  source: Rice News
+  year: 2021
+  url: https://news.rice.edu/news/2021/data-scientists-go-mat-learn-about-microbial-networks
+  people: [treangen]
+- title: "Mask up, and make 'em tight"
+  source: Rice News
+  year: 2021
+  url: https://news.rice.edu/news/2021/mask-and-make-em-tight
+  people: [treangen, nsapoval]
 - title: "Treangen Lab research shows SARS-CoV-2 getting better at spreading through breath"
   source: Rice Computer Science
   year: 2021
@@ -155,6 +180,11 @@
   year: 2021
   url: https://news.rice.edu/news/2021/rambo-speeds-searches-huge-dna-databases
   people: [treangen, bkille, lelworth]
+- title: "Rice shares grant for AI-driven COVID-19 research"
+  source: Rice News
+  year: 2020
+  url: https://news.rice.edu/news/2020/rice-shares-grant-ai-driven-covid-19-research
+  people: [treangen]
 - title: "Second COVID Symposium Reveals Better Understanding of COVID-19"
   source: Rice Computer Science
   year: 2020

@@ -3,6 +3,7 @@
 # area: biosecurity | pathogen | microbiome | algorithms (must match the four research boxes on the home page).
 # license: shown after the citation. Leave it out for CC BY (the default). Use '' with a `source` line for a figure
 #          that comes from the tool's own repository and not from the paper.
+# doi: the paper's DOI. A figure with no paper yet takes `url` (a repository link) in its place.
 # To add a figure: put the image in assets/img/home/ and add an entry below.
 - area: biosecurity
   image: seqwin.jpg
@@ -16,6 +17,13 @@
   caption: "Seqwin: signatures that are conserved in targets and divergent from non-targets."
   cite: "Wang et al. Seqwin: ultrafast identification of signature sequences in microbial genomes. <i>Bioinformatics</i> 42(1):btag261, 2026. Fig. 2."
   doi: 10.1093/bioinformatics/btag261
+- area: biosecurity
+  image: dnaorders.jpg
+  alt: "The synthetic DNA order life cycle, from design and order screening to delivery, and the benchmark used to test screening tools"
+  caption: "Synthetic DNA orders: where screening sits between design and delivery."
+  cite: "Tayouri-Attia, Kogan, Beal et al. Defending synthetic DNA orders against intra-order splitting-based obfuscation. <i>Nat Commun</i> 17:11189, 2026. Fig. 1."
+  doi: 10.1038/s41467-026-77459-3
+  license: "CC BY-NC-ND"
 - area: biosecurity
   image: seqscreen.jpg
   alt: "SeqScreen workflow and its biocuration and machine learning framework"
@@ -71,6 +79,26 @@
   cite: "Sapoval, Mahmoud, Jochum et al. SARS-CoV-2 genomic diversity and the implications for qRT-PCR diagnostics and transmission. <i>Genome Res</i> 31(4):635&ndash;644, 2021. Fig. 1."
   doi: 10.1101/gr.268961.120
   license: "CC BY-NC"
+- area: pathogen
+  image: olivia.jpg
+  alt: "Olivia workflow from a multiple sequence alignment to tiled primer design regions and amplicons"
+  caption: "Olivia: learned primer scoring for tiled amplicon design."
+  cite: "Li, Wang, Stadler and Treangen. Olivia: learned sequence representations for automated primer design."
+  url: https://github.com/treangenlab/Olivia
+  license: ""
+  source: "Overview figure from the Olivia repository."
+- area: pathogen
+  image: gingr.jpg
+  alt: "Gingr display of a phylogenetic tree beside the multiple alignment of 826 genomes, zoomed from whole genome to single bases"
+  caption: "Gingr: 826 genomes aligned with Parsnp, from tree to single bases."
+  cite: "Treangen, Ondov, Koren and Phillippy. The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. <i>Genome Biol</i> 15:524, 2014. Fig. 3."
+  doi: 10.1186/s13059-014-0524-x
+- area: pathogen
+  image: harvest.jpg
+  alt: "Three phylogenies of Mycobacterium tuberculosis genomes and a Venn diagram of the SNPs shared between two analyses"
+  caption: "Parsnp on tuberculosis: SNPs and trees compared with a published study."
+  cite: "Treangen, Ondov, Koren and Phillippy. The Harvest suite for rapid core-genome alignment and visualization of thousands of intraspecific microbial genomes. <i>Genome Biol</i> 15:524, 2014. Fig. 5."
+  doi: 10.1186/s13059-014-0524-x
 - area: microbiome
   image: kente.jpg
   alt: "Kente workflow: pangenome graph database, contig to graph alignment, HGT pattern detection"
@@ -126,6 +154,19 @@
   cite: "Perillo et al. A survey of computational approaches for characterizing microbial interactions in microbial mats. <i>Genome Biol</i> 26:168, 2025. Fig. 1."
   doi: 10.1186/s13059-025-03634-2
   license: "CC BY-NC-ND"
+- area: microbiome
+  image: grassrep.jpg
+  alt: "GraSSRep steps: assembly graph, pseudo-labels, graph neural network embeddings and repeat classification"
+  caption: "GraSSRep: self-supervised graph learning to find repeats in metagenomes."
+  cite: "Azizpour, Balaji, Treangen and Segarra. Graph-based self-supervised learning for repeat detection in metagenomic assembly. <i>Genome Res</i> 34(9):1468&ndash;1476, 2024. Fig. 2."
+  doi: 10.1101/gr.279136.124
+  license: "CC BY-NC"
+- area: microbiome
+  image: metacompass.jpg
+  alt: "MetaCompass pipeline from RefSeq reference selection to reference-guided metagenome-assembled genomes"
+  caption: "MetaCompass: reference-guided assembly of metagenomes."
+  cite: "Luan et al. Reference-guided assembly of metagenomes with MetaCompass. <i>Cell Rep Methods</i> 5(10):101186, 2025. Fig. 1."
+  doi: 10.1016/j.crmeth.2025.101186
 - area: algorithms
   image: minframe.jpg
   alt: "Min-frame transformation of two DNA sequences that differ by one base"
@@ -170,3 +211,27 @@
   caption: "Species-level calls fall as the RefSeq database grows."
   cite: "Nasko et al. RefSeq database growth influences the accuracy of k-mer-based lowest common ancestor species identification. <i>Genome Biol</i> 19:165, 2018. Fig. 3."
   doi: 10.1186/s13059-018-1554-6
+- area: algorithms
+  image: mga.jpg
+  alt: "From a phylogeny of genomes to homologous blocks, a graph of the blocks and base-level alignments"
+  caption: "Multiple genome alignment: from genomes to blocks to base-level alignment."
+  cite: "Kille, Balaji et al. Multiple genome alignment in the telomere-to-telomere assembly era. <i>Genome Biol</i> 23:182, 2022. Fig. 4."
+  doi: 10.1186/s13059-022-02735-6
+- area: algorithms
+  image: genbank.jpg
+  alt: "Growth in the number of assemblies and species in GenBank since 2010 for eukaryotes, bacteria and archaea, and viruses"
+  caption: "GenBank keeps growing: the scale that genome alignment has to meet."
+  cite: "Kille, Balaji et al. Multiple genome alignment in the telomere-to-telomere assembly era. <i>Genome Biol</i> 23:182, 2022. Fig. 3."
+  doi: 10.1186/s13059-022-02735-6
+- area: algorithms
+  image: sketches.jpg
+  alt: "MinHash, minimizers, Count-Min sketch, HyperLogLog and Bloom filter illustrated on k-mers from two samples"
+  caption: "Sketching: MinHash, minimizers, Bloom filters and HyperLogLog on k-mers."
+  cite: "Elworth, Wang et al. To petabytes and beyond: recent advances in probabilistic and signal processing algorithms and their application to metagenomics. <i>Nucleic Acids Res</i> 48(10):5217&ndash;5234, 2020. Fig. 2."
+  doi: 10.1093/nar/gkaa265
+- area: algorithms
+  image: sketching.jpg
+  alt: "Sequences decomposed into k-mers, then summarized by a probabilistic data structure or by compressed sensing"
+  caption: "From sequences to k-mers to sketches and compressed sensing."
+  cite: "Elworth, Wang et al. To petabytes and beyond: recent advances in probabilistic and signal processing algorithms and their application to metagenomics. <i>Nucleic Acids Res</i> 48(10):5217&ndash;5234, 2020. Fig. 1."
+  doi: 10.1093/nar/gkaa265

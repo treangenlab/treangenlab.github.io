@@ -3599,3 +3599,32 @@ html.people-hex-first {
     }
   }
 }
+
+/* Graduation cap on news items for a successful PhD defense */
+.news-grad {
+  display: inline-block;
+  margin-right: 0.35rem;
+  vertical-align: -0.2em;
+  line-height: 1;
+
+  svg {
+    display: block;
+  }
+
+  .news-grad-board {
+    fill: var(--global-text-color);
+  }
+
+  .news-grad-cap {
+    fill: var(--global-text-color);
+    opacity: 0.72;
+  }
+
+  .news-grad-cord {
+    stroke: #e0a100;
+  }
+
+  .news-grad-tassel {
+    fill: #e0a100;
+  }
+}

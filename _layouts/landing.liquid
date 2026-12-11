@@ -57,7 +57,7 @@ layout: default
               {{- fig.caption }}
               <span class="hl-cite">
                 {{- fig.cite }}
-                <a href="https://doi.org/{{ fig.doi }}" tabindex="-1">doi:{{ fig.doi }}</a>.
+                {% if fig.doi %}<a href="https://doi.org/{{ fig.doi }}" tabindex="-1">doi:{{ fig.doi }}</a>.{% elsif fig.url %}<a href="{{ fig.url }}" tabindex="-1">{{ fig.url | remove: 'https://' }}</a>.{% endif %}
                 {% if fig.source %}{{ fig.source }}{% elsif fig.license %}{{ fig.license }}.{% else %}CC BY.{% endif %}</span
               >
             </span>
@@ -99,6 +99,7 @@ layout: default
               {%- if item.year_only %}{{ item.date | date: '%Y' }}{% elsif item.approx_date %}{{ item.date | date: '%b %Y' }}{% else %}{{ item.date | date: '%b %-d, %Y' }}{% endif -%}
             </span>
             <span class="hl-news-text">
+              {%- if item.defense %}{% include grad_cap.liquid %} {% endif -%}
               {%- if item.inline %}{{ item.content | strip_html | strip | truncatewords: 26 }}{% else %}{{ item.title }}{% endif -%}
             </span>
           </a>

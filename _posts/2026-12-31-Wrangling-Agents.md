@@ -11,4 +11,4 @@ Why is it inefficient? A major component is the increased context size.
 - Give good guidance
 
 - Hard Cold Metrics
-Skills??
+Skills?? [citation]

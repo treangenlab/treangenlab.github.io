@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Todd Treangen wins the George R. Brown School of Engineering Teaching + Research Excellence Award: [Rice Computer Science](https://csweb.rice.edu/news/todd-treangen-wins-soe-teaching-research-excellence-award)
+Todd wins the George R. Brown School of Engineering Teaching + Research Excellence Award: [Rice Computer Science](https://csweb.rice.edu/news/todd-treangen-wins-soe-teaching-research-excellence-award)

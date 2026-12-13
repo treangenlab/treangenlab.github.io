@@ -6,4 +6,4 @@ related_posts: false
 themes: [pathogen]
 ---
 
-Todd Treangen writes "How computer science will help prevent the next pandemic" for the Engineers in their own words series: [Rice Engineering](https://engineering.rice.edu/news/how-computer-science-will-help-prevent-next-pandemic)
+Todd writes "How computer science will help prevent the next pandemic" for the Engineers in their own words series: [Rice Engineering](https://engineering.rice.edu/news/how-computer-science-will-help-prevent-next-pandemic)

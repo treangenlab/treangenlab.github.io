@@ -1,0 +1,33 @@
+{% comment %}
+  Picks the lab research theme that a blog post is closest to, and sets `post_theme` (biosecurity, pathogen, microbiome
+  or algorithms; empty when nothing matches) and `post_theme_label`. A post can choose for itself with `theme:` in its
+  front matter. Otherwise the theme is the one whose keywords appear most often; the title, description and tags count
+  three times as much as the body.
+{% endcomment %}
+{% assign post_theme = include.post.theme | default: '' %}
+{% if post_theme == '' %}
+  {% assign pt_head = include.post.title | append: ' ' | append: include.post.description | append: ' ' | append: include.post.tags | downcase %}
+  {% assign pt_text = include.post.content | strip_html | downcase | append: ' ' | append: pt_head | append: ' ' | append: pt_head | append: ' ' | append: pt_head %}
+  {% assign pt_keywords = 'biosecurity:biosecur,biothreat,synthetic dna,sequences of concern,biodefense,biosurveillance|pathogen:pathogen,wastewater,virus,viral,outbreak,primer,infectio|microbiome:microbiome,metagenom,microbial,16s,strain-level,amplicon|algorithms:algorithm,language model,llm,phylogen,k-mer,pangenom,alignment,transformer,machine learning,data science' | split: '|' %}
+  {% assign pt_best = 0 %}
+  {% for pt_entry in pt_keywords %}
+    {% assign pt_parts = pt_entry | split: ':' %}
+    {% assign pt_words = pt_parts[1] | split: ',' %}
+    {% assign pt_score = 0 %}
+    {% for pt_word in pt_words %}
+      {% assign pt_hits = pt_text | split: pt_word | size | minus: 1 %}
+      {% assign pt_score = pt_score | plus: pt_hits %}
+    {% endfor %}
+    {% if pt_score > pt_best %}
+      {% assign pt_best = pt_score %}
+      {% assign post_theme = pt_parts[0] %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% case post_theme %}
+  {% when 'biosecurity' %}{% assign post_theme_label = 'Biosecurity' %}
+  {% when 'pathogen' %}{% assign post_theme_label = 'Pathogen genomics' %}
+  {% when 'microbiome' %}{% assign post_theme_label = 'Microbiome' %}
+  {% when 'algorithms' %}{% assign post_theme_label = 'Algorithms and AI' %}
+  {% else %}{% assign post_theme = '' %}{% assign post_theme_label = '' %}
+{% endcase %}

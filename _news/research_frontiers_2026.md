@@ -6,4 +6,4 @@ related_posts: false
 themes: [biosecurity, pathogen]
 ---
 
-Todd Treangen presented at the Rice Research Frontiers Showcase in Washington, D.C., where Rice brings lab-to-market, dual-use technologies to federal agencies, policymakers and industry through hands-on demonstrations. The showcase is organized by Rice's Office of Research; the [first one](https://news.rice.edu/news/2025/first-research-frontiers-showcase-washington-dc-highlights-pathbreaking-research) was held in September 2025
+Todd demonstrated the lab's biosurveillance technologies, designed to detect threats beyond known biothreats, at the second Rice Research Frontiers Showcase in Washington, D.C., where Rice brings dual-use technologies to federal agencies, policymakers and industry: [Rice News](https://news.rice.edu/news/2026/research-frontiers-showcase-nations-capitol-highlights-rices-dual-use-innovation-and)

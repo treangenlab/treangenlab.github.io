@@ -6,4 +6,4 @@ related_posts: false
 approx_date: true
 ---
 
-Rice News lists Todd Treangen and the AI2Health cluster among the experts on how AI is changing disease detection and public health preparedness: [Rice News](https://news.rice.edu/news/2025/how-ai-can-help-detect-disease-and-accelerate-medical-breakthroughs)
+Rice News lists Todd and the AI2Health cluster among the experts on how AI is changing disease detection and public health preparedness: [Rice News](https://news.rice.edu/news/2025/how-ai-can-help-detect-disease-and-accelerate-medical-breakthroughs)

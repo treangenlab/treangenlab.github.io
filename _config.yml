@@ -290,6 +290,9 @@ sass:
 
 jekyll-minifier:
   exclude: ["robots.txt", "assets/js/search/*.js"]
+  # Sass already writes compressed CSS. The minifier's own CSS pass rewrites "var(--x)" inside calc() as
+  # "var( -  - x)", which browsers reject, so it is switched off.
+  compress_css: false
   uglifier_args:
     harmony: true
 

@@ -6,4 +6,4 @@ related_posts: false
 themes: [pathogen]
 ---
 
-The third COV-IRT virtual symposium, co-organized by Todd Treangen, marks the team's first anniversary with 16 talks on COVID-19 research: [Ken Kennedy Institute](https://kenkennedy.rice.edu/news/march-23-2021-newsletter)
+The third COV-IRT virtual symposium, co-organized by Todd, marks the team's first anniversary with 16 talks on COVID-19 research: [Ken Kennedy Institute](https://kenkennedy.rice.edu/news/march-23-2021-newsletter)

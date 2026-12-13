@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Todd Treangen is promoted to associate professor with tenure: [Rice Computer Science](https://csweb.rice.edu/news/todd-treangen-promoted-associate-professor-tenure)
+Todd is promoted to associate professor with tenure: [Rice Computer Science](https://csweb.rice.edu/news/todd-treangen-promoted-associate-professor-tenure)

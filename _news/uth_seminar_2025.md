@@ -6,4 +6,4 @@ related_posts: false
 themes: [microbiome]
 ---
 
-Todd Treangen gives the Microbiology and Molecular Genetics seminar at UTHealth Houston's McGovern Medical School: "Scalable Computational Approaches for Biological Discovery in Microbes and Microbiomes" ([seminar series](https://med.uth.edu/mmg/2025-2026-seminars/))
+Todd gives the Microbiology and Molecular Genetics seminar at UTHealth Houston's McGovern Medical School: "Scalable Computational Approaches for Biological Discovery in Microbes and Microbiomes" ([seminar series](https://med.uth.edu/mmg/2025-2026-seminars/))

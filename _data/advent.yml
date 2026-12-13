@@ -1,0 +1,22 @@
+# Home page advent calendar: one door opens each day at the same time and stays open.
+# start: when door 1 opens (8am Houston time on December 14). Door n opens n-1 days later.
+# end: the calendar leaves the home page after this moment. Delete this file's doors (or the file) to remove it sooner.
+# Each door: name, line (one short sentence), icon (a file in _includes/advent, without .svg),
+# area (biosecurity, pathogen, microbiome or algorithms: sets the colour), url (optional link once the door is open).
+title: "Twelve days of the Treangen Lab"
+intro: "One door opens each morning from December 14 to 25, and stays open. Behind each one is a tool from the lab."
+start: "2026-12-14T08:00:00-06:00"
+end: "2027-01-07T00:00:00-06:00"
+doors:
+  - { name: SeqScreen, line: "Flags sequences of concern in DNA orders", icon: seqscreen, area: biosecurity, url: /projects/seqscreen/ }
+  - { name: Parsnp, line: "Aligns thousands of genomes into one tree", icon: parsnp, area: pathogen, url: /projects/parsnp/ }
+  - { name: Emu, line: "Species-level profiles from long 16S reads", icon: emu, area: microbiome, url: /projects/emu/ }
+  - { name: Seqwin, line: "Finds signature sequences in minutes", icon: seqwin, area: algorithms, url: /projects/seqwin/ }
+  - { name: Olivia, line: "Learned primer design for tiled sequencing", icon: olivia, area: pathogen, url: /projects/olivia/ }
+  - { name: Kente, line: "Detects horizontal gene transfer in microbiomes", icon: kente, area: microbiome, url: /projects/kente/ }
+  - { name: bronko, line: "Minor variants from k&#8209;mers, no alignment", icon: bronko, area: pathogen, url: /projects/bronko/ }
+  - { name: Strainify, line: "Strain abundances from low coverage", icon: strainify, area: microbiome, url: /projects/strainify/ }
+  - { name: Rhea, line: "Structural variants in microbiome graphs", icon: rhea, area: algorithms, url: /projects/rhea/ }
+  - { name: kore, line: "Genome completeness and contamination", icon: kore, area: algorithms } # no link yet: the kore project page is not published
+  - { name: Omi, line: "A copilot for microbiome analysis", icon: omi, area: microbiome, url: "https://omi.rice.edu" }
+  - { name: "Happy holidays", line: "From all of us in the Treangen Lab", icon: star, area: biosecurity, url: /people/ }

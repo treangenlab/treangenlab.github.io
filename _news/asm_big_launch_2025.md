@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-The American Society for Microbiology launches its Bioinformatics, Genomics and Big Data Conference (ASM BIG), with Todd Treangen as chair of the program committee: [ASM](https://asm.org/press-releases/2025/october/asm-launches-bioinformatics,-genomics-big-data-con)
+The American Society for Microbiology launches its Bioinformatics, Genomics and Big Data Conference (ASM BIG), with Todd as chair of the program committee: [ASM](https://asm.org/press-releases/2025/october/asm-launches-bioinformatics,-genomics-big-data-con)

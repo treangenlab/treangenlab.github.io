@@ -7,4 +7,4 @@ approx_date: true
 themes: [biosecurity, pathogen]
 ---
 
-Todd Treangen wins an [NSF CAREER Award](/projects/fund_career/): [Rice News](https://news.rice.edu/news/2023/rices-todd-treangen-wins-nsf-career-award)
+Todd wins an [NSF CAREER Award](/projects/fund_career/): [Rice News](https://news.rice.edu/news/2023/rices-todd-treangen-wins-nsf-career-award)

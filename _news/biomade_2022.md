@@ -7,4 +7,4 @@ approx_date: true
 themes: [biosecurity]
 ---
 
-Todd Treangen leads a biosecurity training program at BioMADE: [Rice Computer Science](https://csweb.rice.edu/news/rice-computer-scientist-leads-biosecurity-training-biomade)
+Todd leads a biosecurity training program at BioMADE: [Rice Computer Science](https://csweb.rice.edu/news/rice-computer-scientist-leads-biosecurity-training-biomade)

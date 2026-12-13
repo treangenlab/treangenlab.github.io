@@ -74,7 +74,7 @@ pagination:
 <div class="float-right">
 <i class="fa-solid fa-thumbtack fa-xs"></i>
 </div>
-<h3 class="card-title text-lowercase">{{ post.title }}</h3>
+<h3 class="card-title text-lowercase">{% include post_theme.liquid post=post %}{% if post_theme != '' %}<img class="post-theme-icon" src="{{ '/assets/anim/papers/' | append: post_theme | append: '.png' | relative_url }}" alt="{{ post_theme_label }}" title="{{ post_theme_label }}" width="28" height="28" loading="lazy">{% endif %}{{ post.title }}</h3>
 <p class="card-text">{{ post.description }}</p>
 
                     {% if post.external_source == blank %}
@@ -119,6 +119,7 @@ pagination:
         {% assign pin_focus = pin_person.img_focus | default: "50,35,1" | split: "," %}
         <a class="blog-pin" href="{{ post.url | relative_url }}" style="left: {{ pin_left | round: 2 }}%; top: {{ pin_top | round: 2 }}%; --z: {{ forloop.rindex }};" aria-label="{{ post.title | escape }}, {{ post.map_location | escape }}">
           {% if pin_person.img %}<img src="{{ pin_img | relative_url }}" alt="" style="object-position: {{ pin_focus[0] }}% {{ pin_focus[1] }}%;" loading="lazy">{% endif %}
+          {% include post_theme.liquid post=post %}{% if post_theme != '' %}<span class="blog-pin-theme" aria-hidden="true"><img src="{{ '/assets/anim/papers/' | append: post_theme | append: '.png' | relative_url }}" alt="" width="18" height="18" loading="lazy"></span>{% endif %}
           <span class="blog-pin-label">{{ post.title }}<small>{{ post.map_location }} · {{ post.date | date: '%B %Y' }}</small></span>
         </a>
       {% endif %}
@@ -157,6 +158,7 @@ pagination:
           <div class="col-sm-9">
 {% endif %}
         <h3>
+        {% include post_theme.liquid post=post %}{% if post_theme != '' %}<img class="post-theme-icon" src="{{ '/assets/anim/papers/' | append: post_theme | append: '.png' | relative_url }}" alt="{{ post_theme_label }}" title="{{ post_theme_label }}" width="28" height="28" loading="lazy">{% endif %}
         {% if post.redirect == blank %}
           <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
         {% elsif post.redirect contains '://' %}

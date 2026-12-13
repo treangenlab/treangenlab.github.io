@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Todd Treangen received the Outstanding Doctoral Thesis Advisor Award from Rice Engineering and Computing, recognizing his mentorship of the lab's PhD students: [Rice Engineering](https://engineering.rice.edu/news/rice-engineering-and-computing-honors-excellence-annual-awards-ceremony)
+Todd received the Outstanding Doctoral Thesis Advisor Award from Rice Engineering and Computing, recognizing his mentorship of the lab's PhD students: [Rice Engineering](https://engineering.rice.edu/news/rice-engineering-and-computing-honors-excellence-annual-awards-ceremony)

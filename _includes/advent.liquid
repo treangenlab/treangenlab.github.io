@@ -1,0 +1,30 @@
+{% comment %} Home page advent calendar. Doors and dates are in _data/advent.yml; assets/js/advent.js opens them by the clock. {% endcomment %}
+{% assign advent = site.data.advent %}
+{% if advent.doors.size > 0 %}
+  {% assign advent_day0 = advent.start | date: '%s' | plus: 0 %}
+  <section class="hl-advent" id="hl-advent" data-start="{{ advent.start }}" data-end="{{ advent.end }}" aria-labelledby="hl-advent-title">
+    <div class="hl-advent-head">
+      <div>
+        <h2 class="hl-h2" id="hl-advent-title">{{ advent.title }}</h2>
+        <p class="hl-advent-intro">{{ advent.intro }}</p>
+      </div>
+      <p class="hl-advent-count" id="hl-advent-count" aria-live="polite"></p>
+    </div>
+    <ol class="hl-advent-grid">
+      {% for door in advent.doors %}
+        {% assign door_time = forloop.index0 | times: 86400 | plus: advent_day0 %}
+        <li>
+          <a class="hl-advent-cell hl-{{ door.area }}" data-n="{{ forloop.index }}" data-href="{% if door.url contains '://' %}{{ door.url }}{% elsif door.url %}{{ door.url | relative_url }}{% endif %}" aria-label="Door {{ forloop.index }}, opens {{ door_time | date: '%B %-d' }}">
+            <span class="hl-advent-inside">
+              {% include advent/{{ door.icon }}.svg %}
+              <b class="hl-advent-name">{{ door.name }}</b>
+              <span class="hl-advent-line">{{ door.line }}</span>
+            </span>
+            <span class="hl-advent-door" aria-hidden="true"><span class="hl-advent-num">{{ forloop.index }}</span><span class="hl-advent-date">{{ door_time | date: '%b %-d' }}</span></span>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+  <script defer src="{{ '/assets/js/advent.js' | relative_url | bust_file_cache }}"></script>
+{% endif %}

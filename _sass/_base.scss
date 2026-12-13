@@ -2500,7 +2500,8 @@ html[data-theme="dark"] .paper-map {
     background: var(--global-bg-color);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     // photos keep their size when the map is zoomed (1 / --k) and can be nudged apart (--ox, --oy)
-    transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(calc(var(--grow, 1) / var(--k, 1)));
+    // (--ik is 1 / zoom, set by blog-map.js; the CSS minifier breaks var() inside calc(), so no calc() here)
+    transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(var(--ik, 1)) scale(var(--grow, 1));
     transition:
       transform 0.18s ease,
       opacity 0.15s ease;
@@ -2525,6 +2526,26 @@ html[data-theme="dark"] .paper-map {
       outline: none;
     }
   }
+  // small research-theme icon on the corner of a photo (picked by _includes/post_theme.liquid)
+  .blog-pin-theme {
+    position: absolute;
+    right: -7px;
+    bottom: -7px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    img {
+      width: 18px;
+      height: 18px;
+      border-radius: 0;
+      object-fit: contain;
+    }
+  }
   .blog-pin-label {
     position: absolute;
     left: 50%;
@@ -2547,6 +2568,11 @@ html[data-theme="dark"] .paper-map {
       display: block;
       opacity: 0.8;
     }
+  }
+  .blog-pin.label-up .blog-pin-label {
+    top: auto;
+    bottom: 100%;
+    margin: 0 0 6px;
   }
   .blog-pin:hover .blog-pin-label,
   .blog-pin:focus .blog-pin-label {
@@ -3418,6 +3444,182 @@ html.people-hex-first {
     line-height: 1.2;
     color: var(--hl-ink);
   }
+  // Advent calendar (shown while _data/advent.yml has doors and its end date has not passed)
+  .hl-advent {
+    margin: 1rem 0 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--hl-line);
+  }
+  .hl-advent-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .hl-advent-intro {
+    margin: 0.2rem 0 0;
+    color: var(--hl-soft);
+    font-size: 0.95rem;
+  }
+  .hl-advent-count {
+    margin: 0;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--global-theme-color);
+  }
+  .hl-advent-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.8rem;
+  }
+  .hl-advent-cell {
+    --c: var(--hl-biosecurity);
+    position: relative;
+    display: block;
+    height: 168px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--c) 13%, var(--global-bg-color));
+    color: var(--hl-ink);
+    text-decoration: none;
+    perspective: 800px;
+    &.hl-pathogen {
+      --c: var(--hl-pathogen);
+    }
+    &.hl-microbiome {
+      --c: var(--hl-microbiome);
+    }
+    &.hl-algorithms {
+      --c: var(--hl-algorithms);
+    }
+    &:hover {
+      color: var(--hl-ink);
+      text-decoration: none;
+    }
+    &.is-open:hover,
+    &.is-open:focus-visible {
+      box-shadow: 0 0 0 2px var(--c);
+      outline: none;
+    }
+  }
+  .hl-advent-inside {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.55rem;
+    text-align: center;
+    visibility: hidden; // nothing to peek at, or read aloud, behind a closed door
+    opacity: 0;
+    transition: opacity 0.4s ease 0.25s;
+    svg {
+      flex: none;
+      color: var(--c);
+      font-family: inherit;
+    }
+  }
+  .hl-advent-name {
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .hl-advent-line {
+    font-size: 0.78rem;
+    line-height: 1.3;
+    color: var(--hl-soft);
+  }
+  .hl-advent-door {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--global-text-color) 7%, var(--global-bg-color));
+    box-shadow: inset 0 0 0 1.5px var(--hl-line);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    transition:
+      transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1),
+      background 0.3s ease;
+  }
+  .hl-advent-num {
+    font-size: 2.9rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--hl-soft);
+  }
+  .hl-advent-date {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hl-soft);
+  }
+  .hl-advent-cell.is-today .hl-advent-door {
+    background: var(--c);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, var(--global-bg-color));
+    animation: hl-advent-pulse 1.8s ease-in-out infinite;
+    .hl-advent-num,
+    .hl-advent-date {
+      color: #fff;
+    }
+  }
+  .hl-advent-cell.is-open {
+    .hl-advent-door {
+      transform: rotateY(-108deg);
+      background: var(--c);
+      box-shadow: none;
+      animation: none;
+    }
+    .hl-advent-inside {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+  @keyframes hl-advent-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.035);
+    }
+  }
+  @media (max-width: 900px) {
+    .hl-advent-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (max-width: 576px) {
+    .hl-advent-head {
+      display: block;
+    }
+    .hl-advent-count {
+      margin-top: 0.4rem;
+    }
+    .hl-advent-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-advent-door,
+    .hl-advent-inside {
+      transition: none;
+    }
+    .hl-advent-cell.is-today .hl-advent-door {
+      animation: none;
+    }
+  }
+
   .hl-research {
     padding: 0.75rem 0 1rem;
   }
@@ -3627,4 +3829,13 @@ html.people-hex-first {
   .news-grad-tassel {
     fill: #e0a100;
   }
+}
+
+/* Research-theme icon beside a blog post title (list view and featured cards) */
+.post-theme-icon {
+  width: 28px;
+  height: 28px;
+  margin: 0 0.45rem 0.15rem 0;
+  vertical-align: middle;
+  object-fit: contain;
 }

@@ -98,6 +98,7 @@
     ty = Math.max(h * (1 - k), Math.min(0, ty));
     canvas.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + k.toFixed(3) + ")";
     stage.style.setProperty("--k", k.toFixed(3)); // photos are scaled by 1/k so they keep their size
+    stage.style.setProperty("--ik", (1 / k).toFixed(4));
     stage.classList.toggle("is-zoomed", k > 1.001);
     if (zoomOut) {
       zoomOut.disabled = resetBtn.disabled = k <= 1.001;
@@ -137,7 +138,7 @@
     spread.members.forEach(function (pin) {
       pin.style.removeProperty("--ox");
       pin.style.removeProperty("--oy");
-      pin.classList.remove("in-spread");
+      pin.classList.remove("in-spread", "label-up");
     });
     stage.classList.remove("is-spread");
     spread = null;
@@ -161,6 +162,7 @@
       o.style.setProperty("--ox", ((p.x + radius * Math.cos(a) - q.x) / k).toFixed(1) + "px");
       o.style.setProperty("--oy", ((p.y + radius * Math.sin(a) - q.y) / k).toFixed(1) + "px");
       o.classList.add("in-spread");
+      o.classList.toggle("label-up", Math.sin(a) < -0.01); // photos in the top half of the ring show their title above, clear of the others
     });
     stage.classList.add("is-spread");
     spread = { members: near, x: p.x, y: p.y, r: radius + size };

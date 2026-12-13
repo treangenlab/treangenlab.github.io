@@ -21,7 +21,7 @@ toc:
   - name: What the checks turned up
   - name: Mistakes and lessons
   - name: What stays with the reader
-  - name: What changes and what does not
+  - name: What changes and cautions
 ---
 
 When reading a methods paper, one of the questions I care about is if I can rely on its conclusions, and how much? Answering it requires checks that everyone knows but takes time that often restrict us to explore more methods or dig deeply enough. An AI assistant that can read the files makes those checks fast and smooth to run on multiple papers at the same time.

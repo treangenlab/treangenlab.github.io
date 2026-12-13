@@ -107,7 +107,7 @@ Collienne, Lena, and Alex Gavryushkin. "Computing nearest neighbour interchange 
 
 Felsenstein, Joseph. Inferring phylogenies. Vol. 2. Sunderland, MA: Sinauer associates, 2004.
 
-Gupta, Bhaskar Das, Xin He, Tao Jiang, Ming Li, and John Tromp. "On computing the nearest neighbor interchange distance." In Discrete Mathematical Problems with Medical Applications: DIMACS Workshop Discrete Mathematical Problems with Medical Applications, December 8-10, 1999, DIMACS Center, vol. 55, p. 125. American Mathematical Soc., 2000. [PDF on author's page](https://www.cs.uic.edu/~dasgupta/resume/publ/papers/dbhas.dimacs.pdf)
+Gupta, Bhaskar Das, Xin He, Tao Jiang, Ming Li, and John Tromp. "On computing the nearest neighbor interchange distance." In Discrete Mathematical Problems with Medical Applications: DIMACS Workshop Discrete Mathematical Problems with Medical Applications, December 8-10, 1999, DIMACS Center, vol. 55, p. 125. American Mathematical Soc., 2000. [PDF on author's page](https://bdasgup.github.io/resume/publ/papers/dbhas.dimacs.pdf)
 
 Hein, Jotun, Tao Jiang, Lusheng Wang, and Kaizhong Zhang. "On the complexity of comparing evolutionary trees." Discrete Applied Mathematics 71, no. 1-3 (1996): 153-169. https://doi.org/10.1016/S0166-218X(96)00062-5
 

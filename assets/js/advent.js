@@ -27,6 +27,7 @@
   function open(cell, label) {
     cell.classList.add("is-open");
     cell.classList.remove("is-today");
+    cell.removeAttribute("role"); // closed doors are announced as pictures; an open one is a link
     var href = cell.getAttribute("data-href");
     if (href) cell.setAttribute("href", href);
     cell.setAttribute("aria-label", label);

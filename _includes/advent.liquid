@@ -13,7 +13,7 @@
       {% for door in advent.doors %}
         {% assign door_day = door.date | date: '%Y-%m-%d' %}
         <li>
-          <a class="hl-advent-cell hl-{{ door.area }}" data-n="{{ forloop.index }}" data-open="{{ door_day }}T{{ advent.open_time }}" data-href="{% if door.url contains '://' %}{{ door.url }}{% elsif door.url %}{{ door.url | relative_url }}{% endif %}" aria-label="Door {{ forloop.index }}, opens {{ door.date | date: '%B %-d' }}">
+          <a class="hl-advent-cell hl-{{ door.area }}" role="img" data-n="{{ forloop.index }}" data-open="{{ door_day }}T{{ advent.open_time }}" data-href="{% if door.url contains '://' %}{{ door.url }}{% elsif door.url %}{{ door.url | relative_url }}{% endif %}" aria-label="Door {{ forloop.index }}, opens {{ door.date | date: '%B %-d' }}">
             <span class="hl-advent-inside">
               {% include advent/{{ door.icon }}.svg %}
               <b class="hl-advent-name">{{ door.name }}</b>

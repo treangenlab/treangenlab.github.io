@@ -11,4 +11,9 @@ Why is it inefficient? A major component is the increased context size.
 - Give good guidance
 
 - Hard Cold Metrics
+A common methodology I've personally seen in industry and my academic friends are deploy a suite of agents to work on a problem with the freedom to explore how to tackle a given problem. Often by allowing multiple agents to create PRs[citation] To achieve the best results for these agents to work is to provide a strong clear metrics for the models to improve on. 
+
+Provide a visual example.
+
+
 Skills?? [citation]

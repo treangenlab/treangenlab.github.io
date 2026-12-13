@@ -1,8 +1,7 @@
-{% comment %} Home page advent calendar. Doors and dates are in _data/advent.yml; assets/js/advent.js opens them by the clock. {% endcomment %}
+{% comment %} Home page calendar of doors. Doors and dates are in _data/advent.yml; assets/js/advent.js opens them by the clock. {% endcomment %}
 {% assign advent = site.data.advent %}
 {% if advent.doors.size > 0 %}
-  {% assign advent_day0 = advent.start | date: '%s' | plus: 0 %}
-  <section class="hl-advent" id="hl-advent" data-start="{{ advent.start }}" data-end="{{ advent.end }}" aria-labelledby="hl-advent-title">
+  <section class="hl-advent" id="hl-advent" data-end="{{ advent.end }}" aria-labelledby="hl-advent-title">
     <div class="hl-advent-head">
       <div>
         <h2 class="hl-h2" id="hl-advent-title">{{ advent.title }}</h2>
@@ -12,15 +11,15 @@
     </div>
     <ol class="hl-advent-grid">
       {% for door in advent.doors %}
-        {% assign door_time = forloop.index0 | times: 86400 | plus: advent_day0 %}
+        {% assign door_day = door.date | date: '%Y-%m-%d' %}
         <li>
-          <a class="hl-advent-cell hl-{{ door.area }}" data-n="{{ forloop.index }}" data-href="{% if door.url contains '://' %}{{ door.url }}{% elsif door.url %}{{ door.url | relative_url }}{% endif %}" aria-label="Door {{ forloop.index }}, opens {{ door_time | date: '%B %-d' }}">
+          <a class="hl-advent-cell hl-{{ door.area }}" data-n="{{ forloop.index }}" data-open="{{ door_day }}T{{ advent.open_time }}" data-href="{% if door.url contains '://' %}{{ door.url }}{% elsif door.url %}{{ door.url | relative_url }}{% endif %}" aria-label="Door {{ forloop.index }}, opens {{ door.date | date: '%B %-d' }}">
             <span class="hl-advent-inside">
               {% include advent/{{ door.icon }}.svg %}
               <b class="hl-advent-name">{{ door.name }}</b>
               <span class="hl-advent-line">{{ door.line }}</span>
             </span>
-            <span class="hl-advent-door" aria-hidden="true"><span class="hl-advent-num">{{ forloop.index }}</span><span class="hl-advent-date">{{ door_time | date: '%b %-d' }}</span></span>
+            <span class="hl-advent-door" aria-hidden="true"><span class="hl-advent-num">{{ forloop.index }}</span><span class="hl-advent-date">{{ door.date | date: '%b %-d' }}</span></span>
           </a>
         </li>
       {% endfor %}

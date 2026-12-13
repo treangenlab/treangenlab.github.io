@@ -1,15 +1,16 @@
-// Home page advent calendar: door n opens n-1 days after the start time (_data/advent.yml) and stays open.
+// Home page calendar of doors: each door opens at its own date and time (_data/advent.yml) and stays open.
 // Doors whose time has passed are open when the page loads; the newest one swings open once it is in view.
 // The clock is checked every minute, so a door opens on a page that is left open. No door opens without JavaScript.
 (function () {
   var root = document.getElementById("hl-advent");
   if (!root) return;
-  var start = Date.parse(root.getAttribute("data-start"));
   var end = Date.parse(root.getAttribute("data-end"));
   var cells = Array.prototype.slice.call(root.querySelectorAll(".hl-advent-cell"));
   var count = document.getElementById("hl-advent-count");
-  var DAY = 86400000;
-  if (isNaN(start) || !cells.length) return;
+  if (!cells.length) return;
+  var times = cells.map(function (cell) {
+    return Date.parse(cell.getAttribute("data-open"));
+  });
 
   // ?advent=5 previews the calendar with five doors open (for checking the page before the day comes)
   var preview = /[?&]advent=(\d+)/.exec(window.location.search);
@@ -18,9 +19,10 @@
 
   function due() {
     if (preview) return Math.min(cells.length, parseInt(preview[1], 10));
-    var now = Date.now();
-    if (now < start) return 0;
-    return Math.min(cells.length, Math.floor((now - start) / DAY) + 1);
+    var now = Date.now(),
+      n = 0;
+    while (n < times.length && times[n] <= now) n++; // doors are in date order
+    return n;
   }
   function open(cell, label) {
     cell.classList.add("is-open");

@@ -6,7 +6,7 @@
     <div class="hl-advent-head">
       <div>
         <h2 class="hl-h2" id="hl-advent-title">{{ advent.title }}</h2>
-        <p class="hl-advent-intro">{{ advent.intro }}</p>
+        {% if advent.intro %}<p class="hl-advent-intro">{{ advent.intro }}</p>{% endif %}
       </div>
       <p class="hl-advent-count" id="hl-advent-count" aria-live="polite"></p>
     </div>

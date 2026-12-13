@@ -4,7 +4,6 @@
 # Each door: name, line (one short sentence), icon (a file in _includes/advent, without .svg),
 # area (biosecurity, pathogen, microbiome or algorithms: sets the colour), url (optional link once the door is open).
 title: "Twelve days of the Treangen Lab"
-intro: "One door opens each morning from December 14 to 25, and stays open. Behind each one is a tool from the lab."
 start: "2026-12-14T08:00:00-06:00"
 end: "2027-01-07T00:00:00-06:00"
 doors:

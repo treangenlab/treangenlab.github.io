@@ -48,7 +48,7 @@
     });
     shown = n;
     if (count) {
-      count.textContent = n === 0 ? "First door opens " + new Date(start).toLocaleDateString(undefined, { month: "long", day: "numeric" }) : n + " of " + cells.length + " open";
+      count.textContent = n === 0 ? "" : n + " of " + cells.length + " open";
     }
   }
   function later(cell, label) {

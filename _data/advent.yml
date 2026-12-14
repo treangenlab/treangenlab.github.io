@@ -4,7 +4,7 @@
 # Each door: date (the day it opens), name, line (one short sentence), icon (a file in _includes/advent, without .svg),
 # area (biosecurity, pathogen, microbiome or algorithms: sets the colour), url (optional link once the door is open).
 # Doors must be listed in date order. The dates below are the twelve weekdays from December 16 to 31.
-title: "Twelve days, twelve tools"
+title: "12 tools in 12 days"
 open_time: "08:00:00-06:00"
 end: "2027-01-10T00:00:00-06:00"
 doors:

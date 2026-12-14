@@ -16,10 +16,14 @@
       <source
         class="responsive-img-srcset"
         srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{i}}w,{% endfor %}"
+        {% comment %} Tell the browser how wide the picture is drawn, so phones fetch the 480px copy, not the 800px one. A max-width given in % narrows it further. {% endcomment %}
         {% if include.sizes %}
           sizes="{{include.sizes}}"
+        {% elsif include['max-width'] contains '%' %}
+          {% assign fig_pct = include['max-width'] | remove: '%' | plus: 0 %}
+          sizes="(min-width: 992px) {{ fig_pct | times: 8.8 | round }}px, {{ fig_pct | times: 0.95 | round }}vw"
         {% else %}
-          sizes="95vw"
+          sizes="(min-width: 992px) 880px, 95vw"
         {% endif %}
         type="image/webp"
       >

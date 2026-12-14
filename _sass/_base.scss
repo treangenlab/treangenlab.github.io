@@ -1956,18 +1956,27 @@ html[data-theme="dark"] .alumni-sectors {
     grid-area: 2 / 1;
     display: flex;
     justify-content: center;
-    gap: 0.4rem;
-    margin: 0.4rem 0 0.2rem;
+    gap: 0;
+    margin: 0;
   }
+  // the button is a 24px tap target; the visible dot is drawn inside it
   .lab-slide-dot {
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 24px;
+    height: 24px;
     padding: 0;
-    border-radius: 50%;
-    border: 1px solid var(--global-theme-color);
+    border: 0;
     background: transparent;
     cursor: pointer;
-    &.is-active {
+    display: grid;
+    place-items: center;
+    &::before {
+      content: "";
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      border: 1px solid var(--global-theme-color);
+    }
+    &.is-active::before {
       background: var(--global-theme-color);
     }
   }
@@ -2960,6 +2969,8 @@ html.people-hex-first {
     border: 1px solid var(--pm-c, var(--global-divider-color));
     border-radius: 999px;
     color: var(--pm-c, var(--global-text-color));
+    // the label text is the theme colour pulled toward the body text colour, so it passes WCAG AA in both themes
+    color: color-mix(in srgb, var(--pm-c, var(--global-text-color)) 60%, var(--global-text-color));
     img {
       width: 26px;
       height: 26px;
@@ -3838,4 +3849,17 @@ html.people-hex-first {
   margin: 0 0.45rem 0.15rem 0;
   vertical-align: middle;
   object-fit: contain;
+}
+
+// "We're recruiting" box on the about page: heading and link in a slightly deeper theme colour, for contrast on the grey panel
+#recruiting .recruiting-title,
+#recruiting a {
+  color: var(--global-theme-color);
+  color: color-mix(in srgb, var(--global-theme-color) 78%, var(--global-text-color));
+}
+
+// Section headings on the Lab PI page: second-level headings (for a correct outline) drawn at the size of the old fourth-level ones
+h2.pi-sub {
+  font-size: 1.5rem;
+  margin-top: 1.25rem;
 }

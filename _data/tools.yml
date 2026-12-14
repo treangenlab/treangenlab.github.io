@@ -30,7 +30,7 @@
   real_output: true
   page: onsight
   video: onsight-demo.mp4
-  video_poster: onsight-demo-poster.jpg
+  video_poster: onsight-demo-poster.webp
   video_w: 1000
   video_h: 460
   video_alt: 'Animation of onsight on its example data: raw nanopore signal arrives read by read, and the two panel targets, S. aureus and E. faecalis, are marked present at reads 4 and 9.'
@@ -58,7 +58,7 @@
     - (Gingr opens the alignment, variants and tree in a window)
   real_output: true
   video: gingr-demo.mp4
-  video_poster: gingr-demo-poster.jpg
+  video_poster: gingr-demo-poster.webp
   video_alt: 'Screen recording of Gingr: a phylogenetic tree beside the Parsnp core-genome alignment of 47 MERS-CoV genomes, zooming from the whole genome down to single bases and back.'
   video_caption: Screen recording of Gingr on Parsnp's core-genome alignment of 47 MERS-CoV genomes (parsnp.ggr from the Harvest documentation), zooming from the whole genome to single bases.
   note: The repository card and the recording show the original Gingr.
@@ -306,7 +306,7 @@
   real_output: true
   page: emu
   video: emu-demo.mp4
-  video_poster: emu-demo-poster.jpg
+  video_poster: emu-demo-poster.webp
   video_w: 1000
   video_h: 560
   video_alt: 'Animation of Emu estimates on the ZymoBIOMICS mock community across its 22 expectation-maximization iterations. Estimates for the 8 species in the sample move onto the ground truth, while species not in the sample fall from 43 to 6 and the L1 error falls from 0.254 to 0.034.'
@@ -586,7 +586,7 @@
   note: 'The output shown is from the published results on the cheese time series. The current release writes one file per pair of time points (structural_variants-c0.tsv, structural_variants-c1.tsv, ...).'
   page: rhea
   video: rhea-demo.mp4
-  video_poster: rhea-demo-poster.jpg
+  video_poster: rhea-demo-poster.webp
   video_w: 1000
   video_h: 640
   video_alt: Animation of the cheese rind co-assembly graph at weeks 2, 3, 4, 9 and 13. Each piece of assembled genome is a line coloured by its read coverage that week, so different parts of the graph light up as the community changes.
@@ -644,7 +644,7 @@
   real_output: true
   page: bronko
   video: bronko-demo.mp4
-  video_poster: bronko-demo-poster.jpg
+  video_poster: bronko-demo-poster.webp
   video_w: 1000
   video_h: 580
   video_alt: 'IGV screenshots of the HPV16 test reads aligned with minimap2, zooming from the whole genome to position 4,784, where 307 of 26,135 aligned reads (1.2%) carry an A in place of the reference T. bronko reports the same variant at 1.4% without aligning.'
@@ -715,7 +715,7 @@
   - dongwei
   note: Built by the Treangen Lab and RushLab at Rice.
   video: omi-demo.mp4
-  video_poster: omi-demo-poster.jpg
+  video_poster: omi-demo-poster.webp
   video_w: 1000
   video_h: 620
   video_alt: 'Five steps of using Omi, shown with screenshots: ask a question in the chat, Omi answers with the tools it supports, asks follow-up questions, fills in the pipeline configuration, and returns live reports such as a taxonomy chart.'

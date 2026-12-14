@@ -35,7 +35,7 @@ social: true # includes social icons at the bottom of the page
 Welcome to the Treangen lab website, a bioinformatics and computational biology research group at Rice University, led by Dr. Todd J. Treangen (Associate Professor of Computer Science, with joint appointments in BioSciences and Bioengineering). 
 
 <div id="recruiting" style="overflow: hidden; margin: 1.25rem 0; padding: 1rem 1.25rem; border-left: 5px solid var(--global-theme-color); border-radius: 6px; background-color: rgba(128, 128, 128, 0.12);">
-  <p style="margin: 0 0 0.35rem 0; font-size: 1.15rem; font-weight: 600; color: var(--global-theme-color);">We're recruiting!</p>
+  <p class="recruiting-title" style="margin: 0 0 0.35rem 0; font-size: 1.15rem; font-weight: 600;">We're recruiting!</p>
   <p style="margin: 0;">The Treangen Lab has three open positions: a <strong>PhD student</strong>, a <strong>Postdoctoral Scientist</strong> and a <strong>Research Engineer</strong>. <a href="{{ '/news/hiring_2026/' | relative_url }}">Read about the open positions</a>.</p>
 </div>
 

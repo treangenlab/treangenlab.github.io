@@ -21,7 +21,8 @@ Todd also leads the [AI for Biosecurity and Microbial Monitoring](https://kenken
   </div>
 </div>
 
-#### At Rice
+## At Rice
+{: .pi-sub}
 
 - Associate Professor of [Computer Science](https://csweb.rice.edu), with joint appointments in [BioSciences](https://biosciences.rice.edu) and [Bioengineering](https://bioengineering.rice.edu) (Assistant Professor 2018-2023)
 - Lead of the [AI for Biosecurity and Microbial Monitoring](https://kenkennedy.rice.edu/cluster-aimm) cluster at the [Ken Kennedy Institute](https://kenkennedy.rice.edu) since July 2026; lead of the institute's AI2Health cluster from 2024 to 2026
@@ -29,14 +30,16 @@ Todd also leads the [AI for Biosecurity and Microbial Monitoring](https://kenken
 - Training faculty for the Gulf Coast Consortia [NLM Training Program in Biomedical Informatics and Data Science](https://www.gulfcoastconsortia.org/home/training/bmi-nlm/)
 - Lead instructor for COMP 182, Algorithmic Thinking (spring semesters), and COMP 416/519, Genome-Scale Algorithms
 
-#### Founder and community roles
+## Founder and community roles
+{: .pi-sub}
 
 - Co-founder and CEO, [Train Genomics](https://www.traingenomics.com)
 - Co-founder, [COVID-19 International Research Team (COV-IRT)](https://www.cov-irt.org)
 - Co-founder, [Mid-Atlantic Microbiome Meet-up (M3)](https://blog.umd.edu/m3)
 - Chair, Program Committee, [ASM Bioinformatics, Genomics and Big Data Conference (ASM BIG) 2026](https://asm.org/events/asm-big/scientific-program/program-committee)
 
-#### Before Rice
+## Before Rice
+{: .pi-sub}
 
 - Research Assistant Professor, [UMIACS](https://www.umiacs.umd.edu), University of Maryland, College Park (2016-2018)
 - PI and Bioinformatics Scientist, National Biodefense Analysis and Countermeasures Center (2012-2016)
@@ -45,7 +48,8 @@ Todd also leads the [AI for Biosecurity and Microbial Monitoring](https://kenken
 - Postdoctoral Scientist, [Institut Pasteur](https://www.pasteur.fr/en), Paris, Rocha lab (2008-2010)
 - Ph.D. in Computer Science, [Polytechnic University of Catalonia](https://www.upc.edu/en), Barcelona (2008)
 
-#### Selected honors
+## Selected honors
+{: .pi-sub}
 
 - [Fellow, American Institute for Medical and Biological Engineering (AIMBE)](https://news.rice.edu/news/2026/rice-bioengineer-lead-national-organization-advocate-research-funding-capitol-hill) (2026)
 - [Provost's Award for Outstanding Faculty Achievement](https://news.rice.edu/news/2026/faculty-staff-students-honored-excellence-teaching-mentoring-service), Rice University (2026)

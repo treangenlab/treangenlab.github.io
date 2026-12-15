@@ -3863,3 +3863,73 @@ h2.pi-sub {
   font-size: 1.5rem;
   margin-top: 1.25rem;
 }
+
+// "Joining the lab" page: roles table
+.join-table-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0 1.5rem;
+}
+.join-table {
+  width: 100%;
+  border-collapse: collapse;
+  th,
+  td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    text-align: left;
+    vertical-align: middle;
+  }
+  thead th {
+    font-weight: 600;
+    border-bottom-width: 2px;
+    white-space: nowrap;
+  }
+  tbody th {
+    font-weight: 600;
+    span {
+      font-weight: 400;
+      color: var(--global-text-color-light);
+    }
+  }
+  td:nth-child(2) {
+    white-space: nowrap;
+  }
+  // phones: let the last heading wrap and tighten the cells so all three columns fit
+  @media (max-width: 575px) {
+    th,
+    td {
+      padding: 0.5rem 0.4rem;
+    }
+    thead th {
+      white-space: normal;
+      vertical-align: bottom;
+    }
+    td:nth-child(2) {
+      white-space: normal;
+    }
+  }
+}
+.join-yes {
+  display: inline-block;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1e6b36;
+  background: #ddf3e3;
+  html[data-theme="dark"] & {
+    color: #b7ebc6;
+    background: #1d4a2b;
+  }
+}
+
+// Top menu between 992px and 1199px: keep "ctrl k" and its magnifier on one line and tighten the gaps, so the extra "join" entry does not push the bar onto two rows
+#navbar #search-toggle {
+  white-space: nowrap;
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #navbar .navbar-nav .nav-link {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+  }
+}

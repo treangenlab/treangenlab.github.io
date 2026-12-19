@@ -37,7 +37,7 @@ horizontal: false
 { {% for person in site.profiles %}{% assign yr = person.since | default: person.joined | floor %}{% if yr > 0 %}{{ person.title | jsonify }}: {{ yr }}, {% endif %}{% endfor %}{% for person in site.data.undergrads %}{% if person.joined %}{{ person.name | jsonify }}: {{ person.joined | floor }}, {% endif %}{% endfor %}"": 0 }
 </script>
 <div id="people-bubbles" class="people-bubbles" hidden>
-  <div class="people-bubbles-stage" data-open-below="nkokroko,ehuang" data-open-left="nsapoval" data-open-right="yliu">
+  <div class="people-bubbles-stage" data-open-below="nkokroko,ehuang" data-open-middle="sdalfonzo" data-open-left="nsapoval" data-open-right="yliu">
     {% for category in page.display_categories %}
       {% assign members = site.profiles | where: "category", category | sort: "importance" %}
       {% if category == "Lab alumni" %}
@@ -88,25 +88,6 @@ horizontal: false
         {% for person in ugs %}{% include undergrad_bubble.liquid %}{% endfor %}
       {% endif %}
     {% endfor %}
-    <button
-      type="button"
-      class="people-bubble people-bubble-open"
-      data-category="open"
-      data-since="{{ this_year }}"
-      data-name="Open position: PhD student"
-      data-description="The Treangen Lab is hiring a PhD student. This could be you."
-      data-topics=""
-      data-url="{{ '/news/hiring_2026/' | relative_url }}"
-      data-link-text="About the open positions"
-      aria-label="Open position: PhD student"
-    >
-      <span class="people-bubble-photo">
-        <span class="people-bubble-inner">
-          <span class="people-bubble-initials">PhD<br>student</span>
-        </span>
-      </span>
-      <span class="people-bubble-name">Open position</span>
-    </button>
     <button
       type="button"
       class="people-bubble people-bubble-open"

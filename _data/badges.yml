@@ -42,6 +42,12 @@ sspb:
   colors: ["#06b6d4", "#4f46e5"]
   about: "Rice Systems, Synthetic, and Physical Biology (SSPB) graduate program"
 
+caltech:
+  label: "Caltech alum"
+  icon: rocket
+  colors: ["#ff8a3d", "#c2410c"]
+  about: "Earned an undergraduate degree at the California Institute of Technology"
+
 first_phd:
   label: "First PhD graduate"
   icon: award
@@ -53,6 +59,12 @@ first_member:
   icon: flag
   colors: ["#14b8a6", "#0b6e78"]
   about: "The first person to join the Treangen Lab"
+
+first_year_phd:
+  label: "First-year PhD student"
+  icon: seedling
+  colors: ["#34d399", "#047857"]
+  about: "In the first year of a PhD in the Treangen Lab"
 
 newest_member:
   label: "Newest lab member"
@@ -186,6 +198,12 @@ runner:
   icon: person-running
   colors: ["#ef5a5a", "#b01e3c"]
   about: "Runner"
+
+explorer:
+  label: "Explorer"
+  icon: tree-city
+  colors: ["#84cc16", "#3f6212"]
+  about: "Explores local neighborhoods and parks"
 
 chess:
   label: "Avid chess player"

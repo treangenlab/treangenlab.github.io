@@ -9,7 +9,7 @@ joined: 2026.95
 category: Current members
 topics: ["computational microbiology", "microbiome analysis"]
 related_publications: false
-badges: [caltech, newest_member, runner, explorer]
+badges: [bioe, caltech, newest_member, runner, explorer]
 ---
 
 Sophie (second-year PhD student, Bioengineering) obtained her BS in Bioengineering from the California Institute of Technology in 2025 with a minor in Information and Data Sciences. She is interested in applying computational methods to microbiology, both to improve the efficiency of lab procedures and to learn about the microbiome from large datasets.

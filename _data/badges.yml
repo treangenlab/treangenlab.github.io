@@ -42,6 +42,12 @@ sspb:
   colors: ["#06b6d4", "#4f46e5"]
   about: "Rice Systems, Synthetic, and Physical Biology (SSPB) graduate program"
 
+bioe:
+  label: "Bioengineering"
+  icon: microscope
+  colors: ["#10b981", "#0f766e"]
+  about: "Rice Bioengineering graduate program"
+
 caltech:
   label: "Caltech alum"
   icon: rocket

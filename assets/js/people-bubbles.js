@@ -39,12 +39,12 @@
     }
     return null;
   }
-  // Gives each person the next free place, in page order. A person passed as `skip` gets none here
-  // (they are placed separately), so everyone after them keeps the place they would otherwise have.
+  // Gives each person the next free place, in page order. People listed in `skip` get none here
+  // (they are placed separately), so the others close ranks around them.
   function assign(available, skip) {
     var pts = [];
     var next = 0;
-    for (var n = 0; n < people.length; n++) pts.push(n === skip ? null : available[next++]);
+    for (var n = 0; n < people.length; n++) pts.push(skip && skip.indexOf(n) >= 0 ? null : available[next++]);
     // A profile can ask to trade places with another one (hex_swap in its front matter).
     people.forEach(function (b, i) {
       var other = indexOfSlug(b.getAttribute("data-swap") || "");
@@ -57,56 +57,55 @@
     return pts;
   }
   var points = assign(lattice);
-  if (opens.length) {
-    // Open positions sit side by side in the row directly below the two people named in data-open-below,
-    // centered under them. The people named in data-open-left and data-open-right flank the group.
-    var names = (stage.getAttribute("data-open-below") || "").split(",");
-    var a = points[indexOfSlug(names[0])];
-    var b2 = points[indexOfSlug(names[1])];
-    var targets = [];
-    // A current member can take the middle place of that row, between the open positions
-    // (data-open-middle on the stage). The open positions then fill the places on either side.
-    var middle = indexOfSlug(stage.getAttribute("data-open-middle") || "");
-    var middlePoint = null;
-    if (a && b2) {
-      var tx = (a.x + b2.x) / 2;
-      var ty = Math.max(a.y, b2.y) + 0.866;
-      var count = opens.length + (middle >= 0 ? 1 : 0);
-      var first = tx - (count - 1) / 2;
-      for (var k = 0; k < count; k++) targets.push(pointAt(first + k, ty));
-      if (targets.indexOf(null) >= 0) targets = [];
-    }
-    if (targets.length) {
-      points = assign(
-        lattice.filter(function (p) {
-          return targets.indexOf(p) < 0;
-        }),
-        middle
-      );
-      if (middle >= 0) {
-        middlePoint = targets[Math.floor(targets.length / 2)];
-        points[middle] = middlePoint;
-      }
-      [
-        [stage.getAttribute("data-open-left"), targets[0].x - 1],
-        [stage.getAttribute("data-open-right"), targets[targets.length - 1].x + 1],
-      ].forEach(function (pair) {
-        var who = indexOfSlug(pair[0] || "");
-        var want = pointAt(pair[1], targets[0].y);
-        if (who < 0 || !want) return;
-        var holder = points.indexOf(want);
-        if (holder >= 0) points[holder] = points[who];
-        points[who] = want;
-      });
-    } else {
-      targets = lattice.slice(people.length, people.length + opens.length);
-    }
-    bubbles = people.concat(opens);
-    points = points.concat(
-      targets.filter(function (p) {
-        return p !== middlePoint;
-      })
+  // A named row: the people listed in data-row sit side by side, in that order, in the row directly below
+  // the two people named in data-row-below, centered under them. The people named in data-row-left and
+  // data-row-right flank the row.
+  var row = (stage.getAttribute("data-row") || "")
+    .split(",")
+    .map(indexOfSlug)
+    .filter(function (n) {
+      return n >= 0;
+    });
+  var anchors = (stage.getAttribute("data-row-below") || "").split(",");
+  var a = points[indexOfSlug(anchors[0])];
+  var b2 = points[indexOfSlug(anchors[1])];
+  var targets = [];
+  if (row.length && a && b2) {
+    var tx = (a.x + b2.x) / 2;
+    var ty = Math.max(a.y, b2.y) + 0.866;
+    var first = tx - (row.length - 1) / 2;
+    for (var k = 0; k < row.length; k++) targets.push(pointAt(first + k, ty));
+    if (targets.indexOf(null) >= 0) targets = [];
+  }
+  if (targets.length) {
+    points = assign(
+      lattice.filter(function (p) {
+        return targets.indexOf(p) < 0;
+      }),
+      row
     );
+    row.forEach(function (n, k) {
+      points[n] = targets[k];
+    });
+    [
+      [stage.getAttribute("data-row-left"), targets[0].x - 1],
+      [stage.getAttribute("data-row-right"), targets[targets.length - 1].x + 1],
+    ].forEach(function (pair) {
+      var who = indexOfSlug(pair[0] || "");
+      var want = pointAt(pair[1], targets[0].y);
+      if (who < 0 || !want) return;
+      var holder = points.indexOf(want);
+      if (holder >= 0) points[holder] = points[who];
+      points[who] = want;
+    });
+  }
+  if (opens.length) {
+    // Open positions go on the outside of the cluster: the first places nobody holds.
+    var free = lattice.filter(function (p) {
+      return points.indexOf(p) < 0;
+    });
+    bubbles = people.concat(opens);
+    points = points.concat(free.slice(0, opens.length));
   }
   // A profile can ask to sit in the row directly above two named people, centered between them
   // (hex_above: "slug1,slug2" in its front matter). Whoever held that place takes the one it leaves.

@@ -37,7 +37,7 @@ horizontal: false
 { {% for person in site.profiles %}{% assign yr = person.since | default: person.joined | floor %}{% if yr > 0 %}{{ person.title | jsonify }}: {{ yr }}, {% endif %}{% endfor %}{% for person in site.data.undergrads %}{% if person.joined %}{{ person.name | jsonify }}: {{ person.joined | floor }}, {% endif %}{% endfor %}"": 0 }
 </script>
 <div id="people-bubbles" class="people-bubbles" hidden>
-  <div class="people-bubbles-stage" data-open-below="nkokroko,ehuang" data-open-middle="sdalfonzo" data-open-left="nsapoval" data-open-right="yliu">
+  <div class="people-bubbles-stage" data-row-below="nkokroko,ehuang" data-row="vmishkin,sdalfonzo,nmallipeddi" data-row-left="nsapoval" data-row-right="yliu">
     {% for category in page.display_categories %}
       {% assign members = site.profiles | where: "category", category | sort: "importance" %}
       {% if category == "Lab alumni" %}
@@ -88,50 +88,11 @@ horizontal: false
         {% for person in ugs %}{% include undergrad_bubble.liquid %}{% endfor %}
       {% endif %}
     {% endfor %}
-    <button
-      type="button"
-      class="people-bubble people-bubble-open"
-      data-category="open"
-      data-since="{{ this_year }}"
-      data-name="Open position: Postdoctoral Scientist"
-      data-description="The Treangen Lab is hiring a Postdoctoral Scientist. This could be you."
-      data-topics=""
-      data-url="{{ '/news/hiring_2026/' | relative_url }}"
-      data-link-text="About the open positions"
-      aria-label="Open position: Postdoctoral Scientist"
-    >
-      <span class="people-bubble-photo">
-        <span class="people-bubble-inner">
-          <span class="people-bubble-initials">Postdoctoral<br>Scientist</span>
-        </span>
-      </span>
-      <span class="people-bubble-name">Open position</span>
-    </button>
-    <button
-      type="button"
-      class="people-bubble people-bubble-open"
-      data-category="open"
-      data-since="{{ this_year }}"
-      data-name="Open position: Research Engineer"
-      data-description="The Treangen Lab is hiring a Research Engineer. This could be you."
-      data-topics=""
-      data-url="{{ '/news/hiring_2026/' | relative_url }}"
-      data-link-text="About the open positions"
-      aria-label="Open position: Research Engineer"
-    >
-      <span class="people-bubble-photo">
-        <span class="people-bubble-inner">
-          <span class="people-bubble-initials">Research<br>Engineer</span>
-        </span>
-      </span>
-      <span class="people-bubble-name">Open position</span>
-    </button>
   </div>
   <p class="people-bubbles-legend">
     <span class="key-item"><span class="key key-pi"></span>PI</span> <span class="key-item"><span class="key key-current-members"></span>Current members</span>
     <span class="key-item"><span class="key key-lab-alumni"></span>Lab alumni</span>
     {% if site.data.undergrads.size > 0 %}<span class="key-item"><span class="key key-undergrad"></span>Undergraduate researchers</span>{% endif %}
-    <span class="key-item"><span class="key key-future"></span>Future members</span>
   </p>
   <div id="people-detail" class="people-detail" aria-live="polite">
     <p class="people-detail-hint">Hover over a photo for details; click to open the profile.</p>

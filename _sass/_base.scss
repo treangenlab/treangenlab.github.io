@@ -3455,6 +3455,71 @@ html.people-hex-first {
     line-height: 1.2;
     color: var(--hl-ink);
   }
+  // Progress through the current year (one step per completed day; see assets/js/year-progress.js)
+  .hl-year {
+    margin: 1rem 0 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--hl-line);
+  }
+  .hl-year-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1rem;
+    .hl-h2 {
+      margin: 0;
+    }
+  }
+  .hl-year-count {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--global-theme-color);
+    font-variant-numeric: tabular-nums;
+  }
+  .hl-year-bar {
+    position: relative;
+    height: 18px;
+    border-radius: 999px;
+    background: var(--hl-idle);
+    overflow: hidden;
+  }
+  // The four research colours run across the whole year; the fill uncovers them from the left.
+  .hl-year-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--hl-biosecurity), var(--hl-pathogen), var(--hl-microbiome), var(--hl-algorithms));
+    // at least a visible sliver once the first day is done
+    clip-path: inset(0 calc(100% - max(var(--done, 0%), 8px)) 0 0 round 999px);
+    transition: clip-path 0.6s ease;
+    &.is-empty {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  .hl-year-months {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    margin-top: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--hl-soft);
+    span {
+      padding-left: 2px;
+      border-left: 1px solid var(--hl-line);
+    }
+  }
+  @media (max-width: 575px) {
+    .hl-year-months span:nth-child(even) {
+      color: transparent;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-year-fill {
+      transition: none;
+    }
+  }
   // Advent calendar (shown while _data/advent.yml has doors and its end date has not passed)
   .hl-advent {
     margin: 1rem 0 2rem;

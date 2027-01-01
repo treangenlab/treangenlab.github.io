@@ -1,0 +1,34 @@
+{% comment %}
+  Home page: how much of the current year is done. One step per completed day, counted in Houston time,
+  so on January 1 it reads 0 and at midnight that night it becomes 1. assets/js/year-progress.js keeps it
+  current; the numbers written here at build time are what a visitor without JavaScript sees.
+{% endcomment %}
+{% assign yp_year = site.time | date: '%Y' | plus: 0 %}
+{% assign yp_done = site.time | date: '%j' | plus: 0 | minus: 1 %}
+{% assign yp_mod4 = yp_year | modulo: 4 %}
+{% assign yp_mod100 = yp_year | modulo: 100 %}
+{% assign yp_mod400 = yp_year | modulo: 400 %}
+{% assign yp_total = 365 %}
+{% if yp_mod4 == 0 and yp_mod100 != 0 or yp_mod400 == 0 %}{% assign yp_total = 366 %}{% endif %}
+<section class="hl-year" id="hl-year" aria-labelledby="hl-year-title">
+  <div class="hl-year-head">
+    <h2 class="hl-h2" id="hl-year-title"><span id="hl-year-name">{{ yp_year }}</span> progress</h2>
+    <p class="hl-year-count" id="hl-year-count">{{ yp_done }} of {{ yp_total }} days completed</p>
+  </div>
+  <div
+    class="hl-year-bar"
+    id="hl-year-bar"
+    role="progressbar"
+    aria-labelledby="hl-year-title"
+    aria-valuemin="0"
+    aria-valuemax="{{ yp_total }}"
+    aria-valuenow="{{ yp_done }}"
+    aria-valuetext="{{ yp_done }} of {{ yp_total }} days completed"
+  >
+    <span class="hl-year-fill{% if yp_done == 0 %} is-empty{% endif %}" id="hl-year-fill" style="--done: {{ yp_done | times: 100.0 | divided_by: yp_total | round: 3 }}%"></span>
+  </div>
+  <div class="hl-year-months" aria-hidden="true">
+    <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/year-progress.js' | relative_url | bust_file_cache }}"></script>
